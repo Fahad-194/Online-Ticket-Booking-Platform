@@ -1,0 +1,394 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}Delete Account - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+        min-height: 100vh;
+    }
+
+    main {
+        min-height: calc(100vh - 200px) !important;
+        display: flex !important;
+        align-items: center !important;
+        padding: 20px !important;
+    }
+
+    .delete-wrapper {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .delete-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(220, 53, 69, 0.15);
+        overflow: hidden;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .delete-header {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        padding: 25px 30px;
+        text-align: center;
+        color: white;
+    }
+
+    .delete-icon {
+        font-size: 60px;
+        margin-bottom: 10px;
+        animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+
+    .delete-header h1 {
+        font-size: 26px;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+    }
+
+    .delete-header p {
+        font-size: 15px;
+        margin: 0;
+        opacity: 0.95;
+    }
+
+    .delete-content {
+        padding: 25px 35px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .left-column {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .right-column {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .warning-box {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 18px;
+        border-radius: 8px;
+    }
+
+    .warning-box h3 {
+        color: #856404;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 12px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .warning-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .warning-list li {
+        color: #856404;
+        font-size: 14px;
+        margin-bottom: 8px;
+        padding-left: 24px;
+        position: relative;
+        line-height: 1.4;
+    }
+
+    .warning-list li:before {
+        content: '⚠️';
+        position: absolute;
+        left: 0;
+    }
+
+    .info-text {
+        text-align: center;
+        color: #6c757d;
+        font-size: 14px;
+        margin: 0 0 15px 0;
+        line-height: 1.5;
+    }
+
+    .confirmation-box {
+        background: #f8f9fa;
+        padding: 18px;
+        border-radius: 10px;
+        border: 2px solid #dee2e6;
+        margin-bottom: 20px;
+    }
+
+    .confirmation-box label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 15px;
+        color: #495057;
+        cursor: pointer;
+        user-select: none;
+        line-height: 1.5;
+    }
+
+    .confirmation-box input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .btn {
+        padding: 14px 32px;
+        font-size: 15px;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: white;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(220, 53, 69, 0.4);
+        background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+    }
+
+    .btn-danger:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(108, 117, 125, 0.4);
+        background: #5a6268;
+    }
+
+    .account-info {
+        background: #e7f3ff;
+        padding: 18px;
+        border-radius: 10px;
+        border-left: 4px solid #0d6efd;
+    }
+
+    .account-info h4 {
+        color: #084298;
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+    }
+
+    .account-info p {
+        color: #084298;
+        font-size: 13px;
+        margin: 4px 0;
+    }
+
+    .help-box {
+        background: #d1f2eb;
+        padding: 18px;
+        border-radius: 10px;
+        border-left: 4px solid #0d9488;
+        margin-bottom: 20px;
+    }
+
+    .help-box h4 {
+        color: #0f5132;
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+    }
+
+    .help-box p {
+        color: #0f5132;
+        font-size: 13px;
+        margin: 0 0 10px 0;
+    }
+
+    .help-box ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .help-box ul li {
+        color: #0f5132;
+        font-size: 13px;
+        margin-bottom: 6px;
+        padding-left: 20px;
+        position: relative;
+    }
+
+    .help-box ul li:before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #0d9488;
+        font-weight: bold;
+    }
+
+    @media (max-width: 900px) {
+        .delete-content {
+            grid-template-columns: 1fr;
+            padding: 25px;
+        }
+
+        .right-column {
+            gap: 15px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        main {
+            padding: 15px !important;
+        }
+
+        .delete-content {
+            padding: 20px;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="delete-wrapper">
+    <div class="delete-card">
+        <div class="delete-header">
+            <div class="delete-icon">🗑️</div>
+            <h1>Delete Account</h1>
+            <p>We're sorry to see you go</p>
+        </div>
+
+        <div class="delete-content">
+            <div class="left-column">
+                <div class="account-info">
+                    <h4>📋 Account Information</h4>
+                    <p><strong>Username:</strong> {{ request.user.username }}</p>
+                    <p><strong>Email:</strong> {{ request.user.email }}</p>
+                    <p><strong>Member Since:</strong> {{ request.user.date_joined|date:"F j, Y" }}</p>
+                </div>
+
+                <div class="warning-box">
+                    <h3>⚠️ Warning: This Action is Permanent</h3>
+                    <ul class="warning-list">
+                        <li>All your personal information will be permanently deleted</li>
+                        <li>Your booking history will be removed</li>
+                        <li>All travel experiences and forum posts will be deleted</li>
+                        <li>You will lose access to any active bookings</li>
+                        <li>This action cannot be undone or reversed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="help-box">
+                    <h4>🤔 Need Help Instead?</h4>
+                    <p>Before deleting your account, consider these options:</p>
+                    <ul>
+                        <li>Contact our support team</li>
+                        <li>Temporarily deactivate your account</li>
+                        <li>Update your privacy settings</li>
+                        <li>Change your password</li>
+                    </ul>
+                </div>
+
+                <p class="info-text">
+                    If you're experiencing issues with your account, please consider contacting our support team instead of deleting your account. We're here to help!
+                </p>
+
+                <form method="POST" id="deleteForm">
+                    {% csrf_token %}
+                    
+                    <div class="confirmation-box">
+                        <label>
+                            <input type="checkbox" id="confirmCheck" required>
+                            <span>I understand that deleting my account is permanent and cannot be undone</span>
+                        </label>
+                    </div>
+
+                    <div class="button-group">
+                        <a href="{% url 'Profile_Management' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger" id="deleteBtn" disabled>
+                            <i class="fas fa-trash-alt"></i> Yes, Delete My Account
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const confirmCheck = document.getElementById('confirmCheck');
+    const deleteBtn = document.getElementById('deleteBtn');
+    const deleteForm = document.getElementById('deleteForm');
+
+    confirmCheck.addEventListener('change', function() {
+        deleteBtn.disabled = !this.checked;
+    });
+
+    deleteForm.addEventListener('submit', function(e) {
+        if (!confirm('Are you absolutely sure? This will permanently delete your account and all associated data.')) {
+            e.preventDefault();
+        }
+    });
+</script>
+{% endblock %}

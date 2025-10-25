@@ -1,0 +1,380 @@
+{% extends 'base1.html' %}
+{% load static %}
+
+{% block title %}Update Train Route{% endblock %}
+
+{% block extra_css %}
+<style>
+    .create-route-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 40px 60px;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 38px;
+        color: #1f2937;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .page-header p {
+        font-size: 16px;
+        color: #6b7280;
+    }
+
+    .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        color: #1f2937;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+        border-color: #7c3aed;
+        color: #7c3aed;
+        transform: translateX(-5px);
+    }
+
+    .form-card {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin-bottom: 25px;
+    }
+
+    .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin-bottom: 25px;
+    }
+
+    .form-grid-seats {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .seat-class-group {
+        display: contents;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        font-size: 15px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-grid-seats .form-group label {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .form-group label i {
+        color: #7c3aed;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 14px 18px;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-grid-seats .form-group input {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+
+    .form-group-full {
+        grid-column: 1 / -1;
+    }
+
+    .time-input-wrapper {
+        position: relative;
+    }
+
+    .time-input-wrapper input[type="time"] {
+        width: 100%;
+    }
+
+    .submit-button {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #7c3aed, #6d28d9);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .submit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.35);
+    }
+
+    .form-help-text {
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 5px;
+    }
+
+    .seat-section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1f2937;
+        margin: 20px 0 15px 0;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    .required {
+        color: #ef4444;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="create-route-container">
+    <a href="{% url 'train_routes' %}" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back to Train Routes
+    </a>
+
+    <div class="page-header">
+        <h1><i class="fas fa-train"></i> Update Train Route</h1>
+        <p>Modify the train route details below</p>
+    </div>
+
+    <div class="form-card">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <!-- Row 1: Train Name, Number, From, To -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label><i class="fas fa-train"></i> Train Name <span class="required">*</span></label>
+                    <input type="text" name="train_name" required placeholder="Enter train name" value="{{ route.train_name|default:'' }}">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-id-card"></i> Train Number <span class="required">*</span></label>
+                    <input type="text" name="train_number" required placeholder="Enter train number" value="{{ route.train_number|default:'' }}">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> From District <span class="required">*</span></label>
+                    <select name="from_location" required>
+                        <option value="">Select District</option>
+                        <option value="Dhaka" {% if route.origin == 'Dhaka' %}selected{% endif %}>Dhaka</option>
+                        <option value="Chittagong" {% if route.origin == 'Chittagong' %}selected{% endif %}>Chittagong</option>
+                        <option value="Rajshahi" {% if route.origin == 'Rajshahi' %}selected{% endif %}>Rajshahi</option>
+                        <option value="Khulna" {% if route.origin == 'Khulna' %}selected{% endif %}>Khulna</option>
+                        <option value="Barisal" {% if route.origin == 'Barisal' %}selected{% endif %}>Barisal</option>
+                        <option value="Sylhet" {% if route.origin == 'Sylhet' %}selected{% endif %}>Sylhet</option>
+                        <option value="Rangpur" {% if route.origin == 'Rangpur' %}selected{% endif %}>Rangpur</option>
+                        <option value="Mymensingh" {% if route.origin == 'Mymensingh' %}selected{% endif %}>Mymensingh</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> To District <span class="required">*</span></label>
+                    <select name="to_location" required>
+                        <option value="">Select District</option>
+                        <option value="Dhaka" {% if route.destination == 'Dhaka' %}selected{% endif %}>Dhaka</option>
+                        <option value="Chittagong" {% if route.destination == 'Chittagong' %}selected{% endif %}>Chittagong</option>
+                        <option value="Rajshahi" {% if route.destination == 'Rajshahi' %}selected{% endif %}>Rajshahi</option>
+                        <option value="Khulna" {% if route.destination == 'Khulna' %}selected{% endif %}>Khulna</option>
+                        <option value="Barisal" {% if route.destination == 'Barisal' %}selected{% endif %}>Barisal</option>
+                        <option value="Sylhet" {% if route.destination == 'Sylhet' %}selected{% endif %}>Sylhet</option>
+                        <option value="Rangpur" {% if route.destination == 'Rangpur' %}selected{% endif %}>Rangpur</option>
+                        <option value="Mymensingh" {% if route.destination == 'Mymensingh' %}selected{% endif %}>Mymensingh</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Row 2: Departure and Arrival -->
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Departure Date & Time <span class="required">*</span></label>
+                    <input type="datetime-local" name="departure_time" required value="{{ route.departure_time|date:'Y-m-d\TH:i' }}">
+                    <span class="form-help-text">Select departure date and time</span>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Arrival Date & Time <span class="required">*</span></label>
+                    <input type="datetime-local" name="arrival_time" required value="{{ route.arrival_time|date:'Y-m-d\TH:i'|default:'' }}">
+                    <span class="form-help-text">Select arrival date and time</span>
+                </div>
+            </div>
+
+            <!-- Seat Classes -->
+            <h3 class="seat-section-title"><i class="fas fa-chair"></i> Seat Classes & Pricing</h3>
+            <div class="form-grid-seats">
+                <!-- Row 1: AC, First Class, Shovan Chair -->
+                <div class="form-group">
+                    <label><i class="fas fa-snowflake"></i> AC Seats <span class="required">*</span></label>
+                    <input type="number" name="ac_seats" required min="0" placeholder="0" value="{{ route.ac_seats|default:0 }}">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> AC Price (৳) <span class="required">*</span></label>
+                    <input type="number" name="ac_price" required min="0" step="0.01" placeholder="0" value="{{ route.ac_price|default:0 }}">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-star"></i> First Class Seats <span class="required">*</span></label>
+                    <input type="number" name="first_class_seats" required min="0" placeholder="0" value="{{ route.first_class_seats|default:0 }}">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> First Class Price (৳) <span class="required">*</span></label>
+                    <input type="number" name="first_class_price" required min="0" step="0.01" placeholder="0" value="{{ route.first_class_price|default:0 }}">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-chair"></i> Shovan Chair Seats <span class="required">*</span></label>
+                    <input type="number" name="shovan_chair_seats" required min="0" placeholder="0" value="{{ route.shovan_chair_seats|default:0 }}">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Shovan Chair Price (৳) <span class="required">*</span></label>
+                    <input type="number" name="shovan_chair_price" required min="0" step="0.01" placeholder="0" value="{{ route.shovan_chair_price|default:0 }}">
+                </div>
+
+                <!-- Row 2: Shovan, Shulov -->
+                <div class="form-group">
+                    <label><i class="fas fa-couch"></i> Shovan Seats <span class="required">*</span></label>
+                    <input type="number" name="shovan_seats" required min="0" placeholder="0" value="{{ route.shovan_seats|default:0 }}">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Shovan Price (৳) <span class="required">*</span></label>
+                    <input type="number" name="shovan_price" required min="0" step="0.01" placeholder="0" value="{{ route.shovan_price|default:0 }}">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-bed"></i> Shulov Seats <span class="required">*</span></label>
+                    <input type="number" name="shulov_seats" required min="0" placeholder="0" value="{{ route.shulov_seats|default:0 }}">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Shulov Price (৳) <span class="required">*</span></label>
+                    <input type="number" name="shulov_price" required min="0" step="0.01" placeholder="0" value="{{ route.shulov_price|default:0 }}">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">
+                <i class="fas fa-save"></i> Update Train Route
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-container label {
+            display: block;
+            margin: 10px 0 5px;
+            font-size: 16px;
+        }
+        .form-container input,
+        .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .form-container button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .form-container button:hover {
+            background-color: #0056b3;
+        }
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="{% url 'employee_dashboard' %}">Employee Dashboard</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <h1>Update Train Route</h1>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit"><h3>Update Route</h3></button>
+            </form>
+            <a href="{% url 'train_routes' %}" class="back-btn">Back to Routes</a>
+        </div>
+    </main>
+</body>
+</html>

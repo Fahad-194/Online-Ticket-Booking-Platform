@@ -1,0 +1,419 @@
+{% extends "base.html" %}
+
+{% block title %}
+Share Your Travel Experience
+{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e8f4f8 0%, #f0f4ff 50%, #fef5e7 100%);
+        min-height: 100vh;
+    }
+
+    .experience-page-wrapper {
+        min-height: calc(100vh - 200px);
+        padding: 60px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .share-experience-container {
+        max-width: 950px;
+        width: 100%;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        animation: fadeInUp 0.6s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .experience-header {
+        background: linear-gradient(135deg, #6ba3d4 0%, #7eb8dd 100%);
+        padding: 45px 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .experience-header::before {
+        content: '✈️';
+        position: absolute;
+        font-size: 120px;
+        opacity: 0.08;
+        top: -20px;
+        right: -20px;
+        transform: rotate(-15deg);
+    }
+
+    .experience-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: white;
+        margin: 0 0 10px 0;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 1;
+    }
+
+    .experience-header p {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.95);
+        margin: 0;
+        position: relative;
+        z-index: 1;
+        font-weight: 400;
+    }
+
+    .experience-form-wrapper {
+        padding: 40px 50px 50px;
+    }
+
+    .form-group {
+        margin-bottom: 28px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+        color: #2c5f7c;
+        margin-bottom: 10px;
+        letter-spacing: 0.2px;
+    }
+
+    .form-group input[type="text"],
+    .form-group textarea {
+        width: 100%;
+        padding: 14px 18px;
+        border: 2px solid #d4e4ed;
+        border-radius: 12px;
+        font-size: 15px;
+        color: #2c3e50;
+        transition: all 0.3s ease;
+        font-family: inherit;
+        background: #f7fbfd;
+    }
+
+    .form-group input[type="text"]:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #6ba3d4;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(107, 163, 212, 0.1);
+    }
+
+    .form-group textarea {
+        min-height: 140px;
+        resize: vertical;
+    }
+
+    .file-upload-wrapper {
+        position: relative;
+        margin-bottom: 28px;
+    }
+
+    .file-upload-wrapper label {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+        color: #2c5f7c;
+        margin-bottom: 10px;
+        letter-spacing: 0.2px;
+    }
+
+    .file-upload-box {
+        position: relative;
+        border: 2px dashed #b8d4e6;
+        border-radius: 12px;
+        padding: 35px;
+        text-align: center;
+        background: #f7fbfd;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .file-upload-box:hover {
+        border-color: #6ba3d4;
+        background: #edf6fb;
+        box-shadow: 0 4px 12px rgba(107, 163, 212, 0.1);
+    }
+
+    .file-upload-box input[type="file"] {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .file-upload-icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    .file-upload-text {
+        font-size: 14px;
+        color: #5a8aaa;
+        font-weight: 600;
+    }
+
+    .file-upload-hint {
+        font-size: 12px;
+        color: #7fa8c4;
+        margin-top: 8px;
+        font-weight: 500;
+    }
+
+    .file-count {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 6px 14px;
+        background: #e3f2fd;
+        color: #2c5f7c;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 35px;
+        padding-top: 30px;
+        border-top: 2px solid #e8f4f8;
+    }
+
+    .btn-share {
+        flex: 1;
+        background: linear-gradient(135deg, #6ba3d4 0%, #7eb8dd 100%);
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        padding: 16px 40px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(107, 163, 212, 0.25);
+        letter-spacing: 0.3px;
+    }
+
+    .btn-share:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(107, 163, 212, 0.35);
+        background: linear-gradient(135deg, #5a92c3 0%, #6da7cc 100%);
+    }
+
+    .btn-share:active {
+        transform: translateY(0);
+    }
+
+    .btn-view-forum {
+        flex: 1;
+        background: white;
+        color: #6ba3d4;
+        font-size: 17px;
+        font-weight: 600;
+        padding: 16px 40px;
+        border: 2px solid #6ba3d4;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        letter-spacing: 0.3px;
+    }
+
+    .btn-view-forum:hover {
+        background: #6ba3d4;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(107, 163, 212, 0.25);
+    }
+
+    .info-banner {
+        background: linear-gradient(135deg, #fff8e1 0%, #ffe9a8 100%);
+        padding: 18px 24px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-left: 4px solid #ffc107;
+    }
+
+    .info-banner-icon {
+        font-size: 24px;
+    }
+
+    .info-banner-text {
+        font-size: 14px;
+        color: #7d5e0f;
+        font-weight: 500;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .experience-form-wrapper {
+            padding: 30px 25px;
+        }
+
+        .experience-header h1 {
+            font-size: 28px;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="experience-page-wrapper">
+    <div class="share-experience-container">
+        <div class="experience-header">
+            <h1>✨ Share Your Travel Experience</h1>
+            <p>Inspire others with your amazing journey and travel stories</p>
+        </div>
+
+        <div class="experience-form-wrapper">
+            <div class="info-banner">
+                <span class="info-banner-icon">💡</span>
+                <span class="info-banner-text">
+                    Share your memorable moments, tips, and recommendations to help fellow travelers plan their perfect trip!
+                </span>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" id="experienceForm">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="id_title">📝 Experience Title</label>
+                    {{ form.title }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_description">📖 Your Story</label>
+                    {{ form.description }}
+                </div>
+
+                <div class="file-upload-wrapper">
+                    <label>📸 Photos (Multiple allowed)</label>
+                    <div class="file-upload-box" id="photoUploadBox">
+                        {{ form.photos }}
+                        <div class="file-upload-icon">🖼️</div>
+                        <div class="file-upload-text" id="photoText">Click to upload photos</div>
+                        <div class="file-upload-hint">PNG, JPG, JPEG • Up to 1GB per image • Multiple files allowed</div>
+                        <div class="file-count" id="photoCount" style="display: none;">0 files selected</div>
+                    </div>
+                </div>
+
+                <div class="file-upload-wrapper">
+                    <label>🎥 Videos (Multiple allowed - Optional)</label>
+                    <div class="file-upload-box" id="videoUploadBox">
+                        {{ form.videos }}
+                        <div class="file-upload-icon">🎬</div>
+                        <div class="file-upload-text" id="videoText">Click to upload videos</div>
+                        <div class="file-upload-hint">MP4, AVI, MOV, MKV • Up to 5GB per video • Multiple files allowed</div>
+                        <div class="file-count" id="videoCount" style="display: none;">0 files selected</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn-share">🚀 Share Experience</button>
+                    <a href="{% url 'user_forum' %}" class="btn-view-forum">👥 View Forum</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Handle photo uploads
+    const photoInput = document.querySelector('input[name="photos"]');
+    const photoText = document.getElementById('photoText');
+    const photoCount = document.getElementById('photoCount');
+    
+    if (photoInput) {
+        photoInput.addEventListener('change', function(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                photoText.textContent = '✓ Photos selected';
+                photoText.style.color = '#2e7d32';
+                photoCount.textContent = `${files.length} photo${files.length > 1 ? 's' : ''} selected`;
+                photoCount.style.display = 'inline-block';
+                
+                // Show file names
+                let fileNames = [];
+                for (let i = 0; i < Math.min(files.length, 3); i++) {
+                    fileNames.push(files[i].name);
+                }
+                if (files.length > 3) {
+                    fileNames.push(`and ${files.length - 3} more...`);
+                }
+            }
+        });
+    }
+    
+    // Handle video uploads
+    const videoInput = document.querySelector('input[name="videos"]');
+    const videoText = document.getElementById('videoText');
+    const videoCount = document.getElementById('videoCount');
+    
+    if (videoInput) {
+        videoInput.addEventListener('change', function(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                videoText.textContent = '✓ Videos selected';
+                videoText.style.color = '#2e7d32';
+                videoCount.textContent = `${files.length} video${files.length > 1 ? 's' : ''} selected`;
+                videoCount.style.display = 'inline-block';
+                
+                // Show file names
+                let fileNames = [];
+                for (let i = 0; i < Math.min(files.length, 3); i++) {
+                    fileNames.push(files[i].name);
+                }
+                if (files.length > 3) {
+                    fileNames.push(`and ${files.length - 3} more...`);
+                }
+            }
+        });
+    }
+    
+    // Form validation
+    document.getElementById('experienceForm').addEventListener('submit', function(e) {
+        const title = document.querySelector('input[name="title"]').value;
+        const description = document.querySelector('textarea[name="description"]').value;
+        
+        if (!title.trim()) {
+            e.preventDefault();
+            alert('Please enter a title for your experience');
+            return false;
+        }
+        
+        if (!description.trim()) {
+            e.preventDefault();
+            alert('Please share your story');
+            return false;
+        }
+    });
+</script>
+{% endblock %}

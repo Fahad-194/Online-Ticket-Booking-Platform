@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Sent - Book_It_Now</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(to bottom, #ccffcc, #ffffff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-container {
+            max-width: 600px;
+            margin: 2em;
+            padding: 3em;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5em;
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .success-icon i {
+            font-size: 3em;
+            color: white;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: #16a085;
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2em;
+            margin-bottom: 1em;
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            background: #d1fae5;
+            border-left: 4px solid #1abc9c;
+            padding: 1.5em;
+            margin: 2em 0;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .highlight-box strong {
+            color: #16a085;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1em;
+            justify-content: center;
+            margin-top: 2em;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(22, 160, 133, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #16a085;
+            border: 2px solid #1abc9c;
+        }
+
+        .btn-secondary:hover {
+            background: #d1fae5;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <h1>Thank You{% if name %}, {{ name }}{% endif %}!</h1>
+        <p>Your message has been successfully sent to our team.</p>
+        <p>We appreciate you contacting Book_It_Now and will get back to you as soon as possible.</p>
+        
+        <div class="highlight-box">
+            <strong><i class="fas fa-info-circle"></i> What's Next?</strong>
+            <ul style="margin-top: 0.5em; margin-left: 1.5em;">
+                <li>Our support team will review your message</li>
+                <li>You'll receive a response within 24 hours</li>
+                <li>Check your email for our reply</li>
+            </ul>
+        </div>
+
+        <div class="btn-group">
+            {% if user.is_authenticated %}
+                <a href="{% url 'Main' %}" class="btn btn-primary">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            {% else %}
+                <a href="{% url 'Home' %}" class="btn btn-primary">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            {% endif %}
+            <a href="{% url 'contact_us' %}" class="btn btn-secondary">
+                <i class="fas fa-envelope"></i> Send Another Message
+            </a>
+        </div>
+    </div>
+</body>
+</html>

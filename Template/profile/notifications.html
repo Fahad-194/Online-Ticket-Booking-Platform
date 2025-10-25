@@ -1,0 +1,270 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}Notifications - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e8f4f8 0%, #f0f4ff 100%);
+        min-height: 100vh;
+    }
+
+    .notifications-wrapper {
+        padding: 60px 20px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #2c5f7c;
+        margin: 0 0 10px 0;
+    }
+
+    .page-header p {
+        font-size: 16px;
+        color: #64748b;
+    }
+
+    .notifications-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .mark-all-read {
+        background: #6ba3d4;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .mark-all-read:hover {
+        background: #5a92c3;
+        transform: translateY(-2px);
+    }
+
+    .notification-card {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-left: 5px solid #6ba3d4;
+        display: flex;
+        gap: 15px;
+        align-items: start;
+    }
+
+    .notification-card.unread {
+        background: #f0f9ff;
+        border-left-color: #0ea5e9;
+    }
+
+    .notification-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .notification-icon {
+        font-size: 32px;
+        flex-shrink: 0;
+    }
+
+    .notification-content {
+        flex-grow: 1;
+    }
+
+    .notification-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 8px;
+    }
+
+    .notification-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #2c5f7c;
+        margin: 0;
+    }
+
+    .notification-time {
+        font-size: 13px;
+        color: #94a3b8;
+        white-space: nowrap;
+    }
+
+    .notification-message {
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .notification-type {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .type-booking {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .type-offer {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .type-alert {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .type-system {
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 16px;
+    }
+
+    .empty-state-icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+        font-size: 24px;
+        color: #2c5f7c;
+        margin: 0 0 10px 0;
+    }
+
+    .empty-state p {
+        color: #64748b;
+        font-size: 16px;
+    }
+
+    .back-btn {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 10px 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+        background: #e2e8f0;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .notification-header {
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .notification-time {
+            align-self: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="notifications-wrapper">
+    <div class="page-header">
+        <h1>🔔 Notifications</h1>
+        <p>Stay updated with your latest alerts and messages</p>
+    </div>
+
+    <div class="notifications-actions">
+        <a href="{% url 'Profile_Management' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+        {% if notifications %}
+        <button class="mark-all-read" onclick="markAllAsRead()">
+            <i class="fas fa-check-double"></i> Mark All as Read
+        </button>
+        {% endif %}
+    </div>
+
+    {% if notifications %}
+        {% for notification in notifications %}
+        <div class="notification-card {% if not notification.is_read %}unread{% endif %}">
+            <div class="notification-icon">
+                {% if notification.notification_type == 'booking' %}📅
+                {% elif notification.notification_type == 'offer' %}🎁
+                {% elif notification.notification_type == 'alert' %}⚠️
+                {% else %}📢{% endif %}
+            </div>
+            <div class="notification-content">
+                <div class="notification-header">
+                    <h3 class="notification-title">{{ notification.title }}</h3>
+                    <span class="notification-time">{{ notification.created_at|timesince }} ago</span>
+                </div>
+                <p class="notification-message">{{ notification.message }}</p>
+                <span class="notification-type type-{{ notification.notification_type }}">
+                    {{ notification.get_notification_type_display }}
+                </span>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">🔕</div>
+            <h3>No Notifications</h3>
+            <p>You're all caught up! Check back later for updates.</p>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    function markAllAsRead() {
+        fetch('/mark-notifications-read/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        });
+    }
+</script>
+{% endblock %}

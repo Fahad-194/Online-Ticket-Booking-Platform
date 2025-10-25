@@ -1,0 +1,323 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}{{ request.user }}'s Profile - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e8f4f8 0%, #f0f4ff 50%, #fef5e7 100%);
+        min-height: 100vh;
+    }
+
+    .profile-wrapper {
+        padding: 60px 20px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 40px;
+        animation: fadeInDown 0.8s ease;
+    }
+
+    .profile-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #2c5f7c;
+        margin: 0 0 10px 0;
+    }
+
+    .profile-header p {
+        font-size: 16px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .profile-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .profile-banner {
+        background: linear-gradient(135deg, #6ba3d4 0%, #7eb8dd 100%);
+        padding: 40px 30px 80px;
+        text-align: center;
+        position: relative;
+    }
+
+    .profile-pic-container {
+        position: relative;
+        margin-top: -60px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .profile-pic-container img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid white;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+    }
+
+    .profile-pic-container img:hover {
+        transform: scale(1.05);
+    }
+
+    .profile-content {
+        padding: 0 40px 40px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .info-group {
+        background: #f7fbfd;
+        padding: 20px;
+        border-radius: 12px;
+        border: 2px solid #e8f4f8;
+        transition: all 0.3s ease;
+    }
+
+    .info-group:hover {
+        border-color: #6ba3d4;
+        box-shadow: 0 4px 15px rgba(107, 163, 212, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .info-group label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #2c5f7c;
+        font-size: 14px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-icon {
+        font-size: 18px;
+    }
+
+    .info-group span {
+        font-size: 16px;
+        color: #334155;
+        display: block;
+        line-height: 1.6;
+    }
+
+    .info-group span.placeholder {
+        color: #94a3b8;
+        font-style: italic;
+    }
+
+    .button-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 2px solid #e8f4f8;
+    }
+
+    .edit-btn {
+        background: linear-gradient(135deg, #6ba3d4 0%, #7eb8dd 100%);
+        color: white;
+        padding: 16px 40px;
+        font-size: 17px;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(107, 163, 212, 0.3);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .edit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(107, 163, 212, 0.4);
+        background: linear-gradient(135deg, #5a92c3 0%, #6da7cc 100%);
+    }
+
+    .edit-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .back-btn {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 12px 30px;
+        font-size: 15px;
+        font-weight: 600;
+        border: 2px solid #e2e8f0;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .back-btn:hover {
+        background: #e2e8f0;
+        border-color: #cbd5e1;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .back-btn:active {
+        transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+        .profile-wrapper {
+            padding: 30px 15px;
+        }
+
+        .profile-content {
+            padding: 0 20px 30px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-header h1 {
+            font-size: 28px;
+        }
+
+        .button-container {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .back-btn, .edit-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% load static %}
+<div class="profile-wrapper">
+    <div class="profile-header">
+        <h1>👤 My Profile</h1>
+        <p>View and manage your personal information</p>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-banner"></div>
+
+        <div class="profile-pic-container">
+            {% if user.userprofile.profile_picture %}
+                <img src="{{ user.userprofile.profile_picture.url }}" alt="Profile Picture">
+            {% else %}
+                <img src="{% static 'prof_logo.jpg' %}" alt="Default Profile Picture">
+            {% endif %}
+        </div>
+
+        <div class="profile-content">
+            <div class="info-grid">
+                <div class="info-group">
+                    <label><span class="info-icon">👤</span> Username</label>
+                    <span>{{ user.username }}</span>
+                </div>
+
+                <div class="info-group">
+                    <label><span class="info-icon">📧</span> Email</label>
+                    <span>{{ user.email }}</span>
+                </div>
+
+                <div class="info-group">
+                    <label><span class="info-icon">📱</span> Phone Number</label>
+                    <span {% if not user.phone_number %}class="placeholder"{% endif %}>
+                        {% if user.phone_number %}{{ user.phone_number }}{% else %}Not added yet{% endif %}
+                    </span>
+                </div>
+
+                <div class="info-group">
+                    <label><span class="info-icon">🔒</span> Password</label>
+                    <span>••••••••••</span>
+                </div>
+
+                <div class="info-group">
+                    <label><span class="info-icon">💼</span> Profession</label>
+                    <span {% if not user.userprofile.profession %}class="placeholder"{% endif %}>
+                        {% if user.userprofile.profession %}{{ user.userprofile.profession }}{% else %}Not added yet{% endif %}
+                    </span>
+                </div>
+
+                <div class="info-group">
+                    <label><span class="info-icon">🚌</span> Journey Choice</label>
+                    <span {% if not user.userprofile.journey_choice %}class="placeholder"{% endif %}>
+                        {% if user.userprofile.journey_choice %}{{ user.userprofile.journey_choice }}{% else %}Not added yet{% endif %}
+                    </span>
+                </div>
+
+                <div class="info-group" style="grid-column: 1 / -1;">
+                    <label><span class="info-icon">📍</span> Address</label>
+                    <span {% if not user.userprofile.address %}class="placeholder"{% endif %}>
+                        {% if user.userprofile.address %}{{ user.userprofile.address }}{% else %}Not added yet{% endif %}
+                    </span>
+                </div>
+
+                <div class="info-group" style="grid-column: 1 / -1;">
+                    <label><span class="info-icon">📝</span> Bio</label>
+                    <span {% if not user.userprofile.bio %}class="placeholder"{% endif %}>
+                        {% if user.userprofile.bio %}{{ user.userprofile.bio }}{% else %}Not added yet{% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <a href="javascript:history.back()" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+                <a href="{% url 'edit_profile' %}" class="edit-btn">
+                    ✏️ Edit Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

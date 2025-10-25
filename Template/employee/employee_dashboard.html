@@ -1,0 +1,325 @@
+{% extends 'base1.html' %}
+{% load static %}
+
+{% block title %}Employee Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .dashboard-hero {
+        text-align: center;
+        margin-bottom: 50px;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(4, 120, 87, 0.05));
+        border-radius: 20px;
+        border: 2px solid rgba(5, 150, 105, 0.2);
+    }
+
+    .dashboard-hero h1 {
+        font-size: 48px;
+        color: #1f2937;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .dashboard-hero p {
+        font-size: 20px;
+        color: #6b7280;
+    }
+
+    .quick-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-bottom: 50px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: all 0.3s ease;
+        border-left: 4px solid;
+    }
+
+    .stat-card:nth-child(1) {
+        border-left-color: #3b82f6;
+    }
+
+    .stat-card:nth-child(2) {
+        border-left-color: #8b5cf6;
+    }
+
+    .stat-card:nth-child(3) {
+        border-left-color: #06b6d4;
+    }
+
+    .stat-card:nth-child(4) {
+        border-left-color: #10b981;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .stat-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: white;
+    }
+
+    .stat-card:nth-child(1) .stat-icon {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .stat-card:nth-child(2) .stat-icon {
+        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    .stat-card:nth-child(3) .stat-icon {
+        background: linear-gradient(135deg, #06b6d4, #0891b2);
+    }
+
+    .stat-card:nth-child(4) .stat-icon {
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .stat-info h3 {
+        font-size: 36px;
+        color: #1f2937;
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .stat-info p {
+        font-size: 15px;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .service-card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(135deg, #059669, #047857);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+    }
+
+    .service-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .service-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 25px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: white;
+        transition: all 0.4s ease;
+    }
+
+    .service-card:nth-child(1) .service-icon {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .service-card:nth-child(2) .service-icon {
+        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    .service-card:nth-child(3) .service-icon {
+        background: linear-gradient(135deg, #06b6d4, #0891b2);
+    }
+
+    .service-card:nth-child(4) .service-icon {
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .service-card:hover .service-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .service-card h3 {
+        font-size: 28px;
+        color: #1f2937;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .service-card p {
+        color: #6b7280;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .service-card a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 30px;
+        background: linear-gradient(135deg, #059669, #047857);
+        color: white;
+        text-decoration: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .service-card a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(5, 150, 105, 0.35);
+    }
+
+    .section-title {
+        font-size: 32px;
+        color: #1f2937;
+        margin-bottom: 30px;
+        font-weight: 700;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Hero Section -->
+    <div class="dashboard-hero">
+        <h1><i class="fas fa-tachometer-alt"></i> Welcome to Employee Dashboard</h1>
+        <p>Manage your work efficiently, and explore travel bookings!</p>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="quick-stats">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-route"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_routes|default:"0" }}</h3>
+                <p>Total Routes</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_users|default:"0" }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-ticket-alt"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_bookings|default:"0" }}</h3>
+                <p>Total Bookings</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_posts|default:"0" }}</h3>
+                <p>Forum Posts</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <h2 class="section-title">Manage Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-bus"></i>
+            </div>
+            <h3>BUS</h3>
+            <p>Manage bus routes, bookings, and help customers with travel needs!</p>
+            <a href="{% url 'bus_routes' %}">
+                <i class="fas fa-arrow-right"></i> Manage Bus Routes
+            </a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-train"></i>
+            </div>
+            <h3>TRAIN</h3>
+            <p>Book train tickets and handle requests for smooth journeys!</p>
+            <a href="{% url 'train_routes' %}">
+                <i class="fas fa-arrow-right"></i> Manage Train Routes
+            </a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-plane"></i>
+            </div>
+            <h3>AIR</h3>
+            <p>Assist customers with flight bookings and updates!</p>
+            <a href="{% url 'air_routes' %}">
+                <i class="fas fa-arrow-right"></i> Manage Air Routes
+            </a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-ship"></i>
+            </div>
+            <h3>LAUNCH</h3>
+            <p>Handle launch bookings and manage customer queries!</p>
+            <a href="{% url 'launch_routes' %}">
+                <i class="fas fa-arrow-right"></i> Manage Launch Routes
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

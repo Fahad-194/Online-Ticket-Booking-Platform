@@ -1,0 +1,990 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+{% load static %}
+
+{% block title %}Book Launch Ticket - {{ route.origin }} to {{ route.destination }}{% endblock %}
+
+{% block extra_css %}
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            min-height: 100vh;
+        }
+        main {
+            background-color: #f9fafb;
+            min-height: calc(100vh - 200px);
+            padding: 20px 0;
+            width: 100%;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 0;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+        
+        .page-header h1 {
+            color: #06b6d4;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .route-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-label {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        /* Main Content Grid - Full Width 3 Column Layout */
+        .content-grid {
+            display: grid !important;
+            grid-template-columns: 200px minmax(0, 1fr) 300px !important;
+            gap: 10px !important;
+            margin-bottom: 0;
+            padding: 0 10px;
+            align-items: start;
+            max-width: 100%;
+            width: 100%;
+        }
+        
+        
+        /* Left Sidebar - Floor Selection */
+        .floor-selection {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            grid-column: 1;
+        }
+        
+        .floor-selection h2 {
+            color: #06b6d4;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .seat-type-selector {
+            margin-bottom: 20px;
+        }
+        
+        .seat-type-selector label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .seat-type-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #06b6d4;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0891b2;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .seat-type-select:focus {
+            outline: none;
+            border-color: #0891b2;
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+        
+        .seat-class-info {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .seat-class-info h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .seat-class-info p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        
+        .floor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .floor-btn {
+            padding: 15px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .floor-btn:hover {
+            background: #ecfeff;
+            border-color: #06b6d4;
+            transform: translateX(5px);
+        }
+        
+        .floor-btn.active {
+            background: #06b6d4;
+            border-color: #06b6d4;
+            color: white;
+        }
+        
+        .floor-btn .floor-name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+        
+        .floor-btn .floor-details {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        
+        .legend h4 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #475569;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .legend-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            border: 2px solid;
+        }
+        
+        .legend-box.available {
+            background: #f0f9ff;
+            border-color: #0ea5e9;
+        }
+        
+        .legend-box.selected {
+            background: #06b6d4;
+            border-color: #06b6d4;
+        }
+        
+        .legend-box.booked {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        
+        /* Middle - Seat Visualization */
+        .seat-visualization {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            min-width: 0;
+            overflow-x: auto;
+            grid-column: 2;
+        }
+        
+        .seat-visualization h2 {
+            color: #06b6d4;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .floor-label {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        
+        /* Launch Deck Layout */
+        .launch-deck {
+            border: 3px solid #0891b2;
+            border-radius: 20px;
+            padding: 30px 20px;
+            background: linear-gradient(180deg, #ecfeff 0%, #ffffff 100%);
+            position: relative;
+            margin: 0 auto;
+            max-width: 100%;
+            width: fit-content;
+        }
+        
+        /* Front and Back Labels */
+        .deck-label {
+            text-align: center;
+            font-weight: 700;
+            color: #0891b2;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .deck-label.back {
+            margin-top: 15px;
+            margin-bottom: 0;
+        }
+        
+        /* River Side Labels */
+        .river-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+        
+        .river-side {
+            font-size: 12px;
+            font-weight: 600;
+            color: #0891b2;
+            background: #cffafe;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        /* Cabin Layout (3rd Floor) */
+        .cabin-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .cabin-row {
+            display: flex;
+            gap: 80px;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 40px;
+        }
+        
+        .cabin-side {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+        
+        .cabin-side.left {
+            align-items: flex-start;
+        }
+        
+        .cabin-side.right {
+            align-items: flex-end;
+        }
+        
+        .cabin {
+            width: 100px;
+            height: 80px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid #e2e8f0;
+            background: #f0f9ff;
+            color: #0369a1;
+        }
+        
+        .cabin-number {
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+        
+        .cabin-type {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+        
+        .cabin.available {
+            background: #f0f9ff;
+            border-color: #0ea5e9;
+            color: #0369a1;
+        }
+        
+        .cabin.available:hover {
+            background: #cffafe;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+        
+        .cabin.selected {
+            background: #06b6d4;
+            border-color: #06b6d4;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+        }
+        
+        .cabin.booked {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+        
+        .cabin.booked:hover {
+            transform: none;
+        }
+        
+        /* Chair Layout (1st & 2nd Floor) */
+        .chair-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .chair-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .chair-row .chair-pair {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Walking Area/Corridor */
+        .walking-area {
+            width: 60px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 600;
+            position: relative;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .walking-area::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, #e2e8f0 20%, #e2e8f0 80%, transparent);
+            transform: translateX(-50%);
+        }
+        
+        .chair {
+            width: 65px;
+            height: 65px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+            background: #f0f9ff;
+            color: #0369a1;
+        }
+        
+        .chair.available {
+            background: #f0f9ff;
+            border-color: #0ea5e9;
+            color: #0369a1;
+        }
+        
+        .chair.available:hover {
+            background: #cffafe;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+        
+        .chair.selected {
+            background: #06b6d4;
+            border-color: #06b6d4;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+        }
+        
+        .chair.booked {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+        
+        .chair.booked:hover {
+            transform: none;
+        }
+        
+        /* Right Sidebar - Booking Summary */
+        .booking-form {
+            background: white;
+            border-radius: 10px;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            min-width: 280px;
+            max-width: 300px;
+            width: 100%;
+            grid-column: 3 !important;
+        }
+        
+        .booking-form h3 {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            font-size: 20px;
+            margin: 0;
+            padding: 18px;
+            text-align: center;
+            font-weight: 700;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .form-content {
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+        
+        .selected-seats {
+            background: #ecfeff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .selected-seats h4 {
+            color: #0891b2;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .seat-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .seat-tag {
+            background: #06b6d4;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .seat-tag .remove {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .seat-tag .remove:hover {
+            color: #fee2e2;
+        }
+        
+        .price-summary {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .price-row.total {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0891b2;
+            padding-top: 10px;
+            border-top: 2px solid #e2e8f0;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(6, 182, 212, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(6, 182, 212, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .floor-selection,
+            .booking-form {
+                max-width: 600px;
+                margin: 0 auto 20px;
+                position: static;
+                grid-column: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .cabin {
+                width: 80px;
+                height: 65px;
+            }
+            
+            .chair {
+                width: 55px;
+                height: 55px;
+                font-size: 11px;
+            }
+            
+            .walking-area {
+                width: 40px;
+            }
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🚢 Book Your Launch Ticket</h1>
+    <div class="route-info">
+        <div class="info-item">
+            <div class="info-label">Launch</div>
+            <div class="info-value">{{ route.launch_name }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Route</div>
+            <div class="info-value">{{ route.origin }} → {{ route.destination }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Departure</div>
+            <div class="info-value">{{ route.departure_time|date:"M d, Y - h:i A" }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Class</div>
+            <div class="info-value">{{ seat_class|title }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="content-grid">
+    <!-- Left Sidebar - Floor Selection -->
+    <div class="floor-selection">
+        <h2>Select Seat Type</h2>
+        
+        <div class="seat-type-selector">
+            <label for="seat-type-dropdown">Choose Seat Class:</label>
+            <select id="seat-type-dropdown" class="seat-type-select">
+                <option value="single_cabin" {% if seat_class == 'single_cabin' %}selected{% endif %}>
+                    Single Cabin (3rd Floor) - ৳{{ route.single_cabin_price }}
+                </option>
+                <option value="double_cabin" {% if seat_class == 'double_cabin' %}selected{% endif %}>
+                    Double Cabin (3rd Floor) - ৳{{ route.double_cabin_price }}
+                </option>
+                <option value="ac_chair" {% if seat_class == 'ac_chair' %}selected{% endif %}>
+                    AC Chair (2nd Floor) - ৳{{ route.ac_chair_price }}
+                </option>
+                <option value="normal_chair" {% if seat_class == 'normal_chair' %}selected{% endif %}>
+                    Normal Chair (1st Floor) - ৳{{ route.normal_chair_price }}
+                </option>
+            </select>
+        </div>
+        
+        <div class="seat-class-info">
+            <h3 id="current-class">
+                {% if seat_class == 'single_cabin' %}Single Cabin
+                {% elif seat_class == 'double_cabin' %}Double Cabin
+                {% elif seat_class == 'ac_chair' %}AC Chair
+                {% else %}Normal Chair{% endif %}
+            </h3>
+            <p id="current-price">৳{{ price }} per seat</p>
+            <p id="seat-availability" style="font-size: 13px; margin-top: 8px;">
+                Available: <span id="available-count">{{ available_seats }}</span> / 
+                Total: <span id="total-count">
+                    {% if seat_class == 'single_cabin' %}{{ route.total_single_cabins }}
+                    {% elif seat_class == 'double_cabin' %}{{ route.total_double_cabins }}
+                    {% elif seat_class == 'ac_chair' %}{{ route.total_ac_seats }}
+                    {% else %}{{ route.total_normal_seats }}{% endif %}
+                </span>
+            </p>
+        </div>
+        
+        <div class="legend">
+            <h4>Seat Status</h4>
+            <div class="legend-item">
+                <div class="legend-box available"></div>
+                <span>Available</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box selected"></div>
+                <span>Selected</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box booked"></div>
+                <span>Booked</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Middle - Seat Visualization -->
+    <div class="seat-visualization">
+        <h2>Seat Layout</h2>
+        <div class="floor-label" id="floor-label">
+            {% if seat_class == 'single_cabin' or seat_class == 'double_cabin' %}
+                3rd Floor - Cabin Layout
+            {% elif seat_class == 'ac_chair' %}
+                2nd Floor - AC Chair Layout
+            {% else %}
+                1st Floor - Normal Chair Layout
+            {% endif %}
+        </div>
+        
+        <div class="launch-deck">
+            <div class="deck-label">⬆️ FRONT (Bow)</div>
+            
+            <div class="river-labels">
+                <span class="river-side">🌊 River Side (Left)</span>
+                <span class="river-side">River Side (Right) 🌊</span>
+            </div>
+            
+            <div id="seat-layout">
+                {% if seat_class == 'single_cabin' or seat_class == 'double_cabin' %}
+                    <!-- Cabin Layout for 3rd Floor -->
+                    <div class="cabin-grid">
+                        {% for left_cabin in all_left_cabins %}
+                            <div class="cabin-row">
+                                <div class="cabin-side left">
+                                    {% if left_cabin in available_list %}
+                                    <div class="cabin available" data-seat="{{ left_cabin }}">
+                                        <div class="cabin-number">{{ left_cabin }}</div>
+                                        <div class="cabin-type">{% if seat_class == 'single_cabin' %}SC{% else %}DC{% endif %}</div>
+                                    </div>
+                                    {% else %}
+                                    <div class="cabin booked" data-seat="{{ left_cabin }}">
+                                        <div class="cabin-number">{{ left_cabin }}</div>
+                                        <div class="cabin-type">{% if seat_class == 'single_cabin' %}SC{% else %}DC{% endif %}</div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <div class="cabin-side right">
+                                    {% for right_cabin in all_right_cabins %}
+                                        {% if forloop.parentloop.counter0 == forloop.counter0 %}
+                                            {% if right_cabin in available_list %}
+                                            <div class="cabin available" data-seat="{{ right_cabin }}">
+                                                <div class="cabin-number">{{ right_cabin }}</div>
+                                                <div class="cabin-type">{% if seat_class == 'single_cabin' %}SC{% else %}DC{% endif %}</div>
+                                            </div>
+                                            {% else %}
+                                            <div class="cabin booked" data-seat="{{ right_cabin }}">
+                                                <div class="cabin-number">{{ right_cabin }}</div>
+                                                <div class="cabin-type">{% if seat_class == 'single_cabin' %}SC{% else %}DC{% endif %}</div>
+                                            </div>
+                                            {% endif %}
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <!-- Chair Layout for 1st & 2nd Floor -->
+                    <div class="chair-grid">
+                        {% for seat in all_seats_list %}
+                            {% if forloop.counter0|divisibleby:4 %}
+                                <div class="chair-row">
+                            {% endif %}
+                            
+                            {% if forloop.counter0|divisibleby:4 or forloop.counter0|add:"-1"|divisibleby:4 %}
+                                {% if forloop.counter0|divisibleby:4 %}
+                                    <div class="chair-pair">
+                                {% endif %}
+                                <div class="chair {% if seat in available_list %}available{% else %}booked{% endif %}" data-seat="{{ seat }}">{{ seat }}</div>
+                                {% if forloop.counter0|add:"-1"|divisibleby:4 %}
+                                    </div>
+                                    <div class="walking-area">Walking<br>Area</div>
+                                {% endif %}
+                            {% else %}
+                                {% if forloop.counter0|add:"-2"|divisibleby:4 %}
+                                    <div class="chair-pair">
+                                {% endif %}
+                                <div class="chair {% if seat in available_list %}available{% else %}booked{% endif %}" data-seat="{{ seat }}">{{ seat }}</div>
+                                {% if forloop.counter0|add:"-3"|divisibleby:4 %}
+                                    </div>
+                                </div>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="deck-label back">⬇️ BACK (Stern)</div>
+        </div>
+    </div>
+    
+    <!-- Right Sidebar - Booking Form -->
+    <div class="booking-form">
+        <h3>Booking Summary</h3>
+        <div class="form-content">
+            <form method="POST" id="booking-form">
+                {% csrf_token %}
+                <input type="hidden" name="seat_class" value="{{ seat_class }}">
+                <input type="hidden" name="selected_seats" id="selected-seats-input">
+                
+                <div class="selected-seats">
+                    <h4>Selected Seats (<span id="seat-count">0</span>)</h4>
+                    <div class="seat-tags" id="seat-tags">
+                        <p style="color: #94a3b8; font-size: 13px;">No seats selected</p>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" value="{{ user.get_full_name|default:user.username }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="{{ user.email }}" required>
+                </div>
+                
+                <div class="price-summary">
+                    <div class="price-row">
+                        <span>Price per seat:</span>
+                        <span>৳<span id="unit-price">{{ price }}</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span>Number of seats:</span>
+                        <span id="num-seats">0</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Total Amount:</span>
+                        <span>৳<span id="total-price">0</span></span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submit-btn" disabled>
+                    Proceed to Payment
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let selectedSeats = [];
+    const unitPrice = {{ price }};
+    const maxSeats = 10; // Maximum seats per booking
+    
+    // Handle seat type dropdown change
+    document.getElementById('seat-type-dropdown').addEventListener('change', function() {
+        const selectedType = this.value;
+        const currentUrl = new URL(window.location.href);
+        currentUrl.searchParams.set('seat_class', selectedType);
+        window.location.href = currentUrl.toString();
+    });
+    
+    // Handle seat/cabin selection
+    document.querySelectorAll('.cabin.available, .chair.available').forEach(seat => {
+        seat.addEventListener('click', function() {
+            const seatNumber = this.dataset.seat;
+            
+            if (this.classList.contains('selected')) {
+                // Deselect
+                this.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(s => s !== seatNumber);
+            } else {
+                // Select (if not at max)
+                if (selectedSeats.length < maxSeats) {
+                    this.classList.add('selected');
+                    selectedSeats.push(seatNumber);
+                } else {
+                    alert(`You can select maximum ${maxSeats} seats at a time.`);
+                    return;
+                }
+            }
+            
+            updateBookingSummary();
+        });
+    });
+    
+    function updateBookingSummary() {
+        const seatCount = selectedSeats.length;
+        const totalPrice = seatCount * unitPrice;
+        
+        // Update seat count
+        document.getElementById('seat-count').textContent = seatCount;
+        document.getElementById('num-seats').textContent = seatCount;
+        
+        // Update total price
+        document.getElementById('total-price').textContent = totalPrice;
+        
+        // Update seat tags
+        const seatTagsContainer = document.getElementById('seat-tags');
+        if (seatCount === 0) {
+            seatTagsContainer.innerHTML = '<p style="color: #94a3b8; font-size: 13px;">No seats selected</p>';
+        } else {
+            seatTagsContainer.innerHTML = selectedSeats.map(seat => `
+                <div class="seat-tag">
+                    ${seat}
+                    <span class="remove" onclick="removeSeat('${seat}')">×</span>
+                </div>
+            `).join('');
+        }
+        
+        // Update hidden input
+        document.getElementById('selected-seats-input').value = selectedSeats.join(',');
+        
+        // Enable/disable submit button
+        document.getElementById('submit-btn').disabled = seatCount === 0;
+    }
+    
+    function removeSeat(seatNumber) {
+        // Find and deselect the seat
+        const seatElement = document.querySelector(`[data-seat="${seatNumber}"]`);
+        if (seatElement) {
+            seatElement.classList.remove('selected');
+        }
+        
+        // Remove from array
+        selectedSeats = selectedSeats.filter(s => s !== seatNumber);
+        updateBookingSummary();
+    }
+    
+    // Form submission validation
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+        if (selectedSeats.length === 0) {
+            e.preventDefault();
+            alert('Please select at least one seat before proceeding.');
+            return false;
+        }
+    });
+</script>
+{% endblock %}

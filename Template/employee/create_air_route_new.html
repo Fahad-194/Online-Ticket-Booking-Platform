@@ -1,0 +1,335 @@
+{% extends 'base1.html' %}
+{% load static %}
+
+{% block title %}Create Air Route{% endblock %}
+
+{% block extra_css %}
+<style>
+    .create-route-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 38px;
+        color: #1f2937;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .page-header p {
+        font-size: 16px;
+        color: #6b7280;
+    }
+
+    .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        color: #1f2937;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+        border-color: #06b6d4;
+        color: #06b6d4;
+        transform: translateX(-5px);
+    }
+
+    .form-card {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        font-size: 15px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-group label i {
+        color: #06b6d4;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 14px 18px;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #06b6d4;
+        box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+    }
+
+    .form-group-full {
+        grid-column: 1 / -1;
+    }
+
+    .submit-button {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #06b6d4, #0891b2);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .submit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(6, 182, 212, 0.35);
+    }
+
+    .form-help-text {
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 5px;
+    }
+
+    .required {
+        color: #ef4444;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="create-route-container">
+    <a href="{% url 'air_routes' %}" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back to Air Routes
+    </a>
+
+    <div class="page-header">
+        <h1><i class="fas fa-plane"></i> Create New Flight Route</h1>
+        <p>Add a new flight route to the system</p>
+    </div>
+
+    <div class="form-card">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label><i class="fas fa-plane"></i> Airline Name <span class="required">*</span></label>
+                    <input type="text" name="airline_name" required placeholder="Enter airline name">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-id-card"></i> Flight Number <span class="required">*</span></label>
+                    <input type="text" name="flight_number" required placeholder="Enter flight number">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-globe"></i> From Country <span class="required">*</span></label>
+                    <select name="from_location" required>
+                        <option value="">Select Country</option>
+                        <option value="Bangladesh">Bangladesh</option>
+                        <option value="India">India</option>
+                        <option value="Pakistan">Pakistan</option>
+                        <option value="Nepal">Nepal</option>
+                        <option value="Sri Lanka">Sri Lanka</option>
+                        <option value="Maldives">Maldives</option>
+                        <option value="Bhutan">Bhutan</option>
+                        <option value="Afghanistan">Afghanistan</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="Malaysia">Malaysia</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Philippines">Philippines</option>
+                        <option value="Vietnam">Vietnam</option>
+                        <option value="Myanmar">Myanmar</option>
+                        <option value="China">China</option>
+                        <option value="Japan">Japan</option>
+                        <option value="South Korea">South Korea</option>
+                        <option value="Hong Kong">Hong Kong</option>
+                        <option value="Taiwan">Taiwan</option>
+                        <option value="United Arab Emirates">United Arab Emirates</option>
+                        <option value="Saudi Arabia">Saudi Arabia</option>
+                        <option value="Qatar">Qatar</option>
+                        <option value="Kuwait">Kuwait</option>
+                        <option value="Oman">Oman</option>
+                        <option value="Bahrain">Bahrain</option>
+                        <option value="Turkey">Turkey</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="New Zealand">New Zealand</option>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Spain">Spain</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="Belgium">Belgium</option>
+                        <option value="Switzerland">Switzerland</option>
+                        <option value="Austria">Austria</option>
+                        <option value="Sweden">Sweden</option>
+                        <option value="Norway">Norway</option>
+                        <option value="Denmark">Denmark</option>
+                        <option value="Finland">Finland</option>
+                        <option value="Russia">Russia</option>
+                        <option value="Egypt">Egypt</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Ethiopia">Ethiopia</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Mexico">Mexico</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-globe"></i> To Country <span class="required">*</span></label>
+                    <select name="to_location" required>
+                        <option value="">Select Country</option>
+                        <option value="Bangladesh">Bangladesh</option>
+                        <option value="India">India</option>
+                        <option value="Pakistan">Pakistan</option>
+                        <option value="Nepal">Nepal</option>
+                        <option value="Sri Lanka">Sri Lanka</option>
+                        <option value="Maldives">Maldives</option>
+                        <option value="Bhutan">Bhutan</option>
+                        <option value="Afghanistan">Afghanistan</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="Malaysia">Malaysia</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Philippines">Philippines</option>
+                        <option value="Vietnam">Vietnam</option>
+                        <option value="Myanmar">Myanmar</option>
+                        <option value="China">China</option>
+                        <option value="Japan">Japan</option>
+                        <option value="South Korea">South Korea</option>
+                        <option value="Hong Kong">Hong Kong</option>
+                        <option value="Taiwan">Taiwan</option>
+                        <option value="United Arab Emirates">United Arab Emirates</option>
+                        <option value="Saudi Arabia">Saudi Arabia</option>
+                        <option value="Qatar">Qatar</option>
+                        <option value="Kuwait">Kuwait</option>
+                        <option value="Oman">Oman</option>
+                        <option value="Bahrain">Bahrain</option>
+                        <option value="Turkey">Turkey</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="New Zealand">New Zealand</option>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Spain">Spain</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="Belgium">Belgium</option>
+                        <option value="Switzerland">Switzerland</option>
+                        <option value="Austria">Austria</option>
+                        <option value="Sweden">Sweden</option>
+                        <option value="Norway">Norway</option>
+                        <option value="Denmark">Denmark</option>
+                        <option value="Finland">Finland</option>
+                        <option value="Russia">Russia</option>
+                        <option value="Egypt">Egypt</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Ethiopia">Ethiopia</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Mexico">Mexico</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Departure Time <span class="required">*</span></label>
+                    <input type="time" name="departure_time" required>
+                    <span class="form-help-text">Select departure time</span>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Arrival Time <span class="required">*</span></label>
+                    <input type="time" name="arrival_time" required>
+                    <span class="form-help-text">Select arrival time</span>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Flight Date <span class="required">*</span></label>
+                    <input type="date" name="flight_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-chair"></i> Total Seats <span class="required">*</span></label>
+                    <input type="number" name="total_seats" required min="1" placeholder="Enter total seats">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-chair"></i> Available Seats <span class="required">*</span></label>
+                    <input type="number" name="available_seats" required min="1" placeholder="Enter available seats">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Fare (৳) <span class="required">*</span></label>
+                    <input type="number" name="fare" required min="0" step="0.01" placeholder="Enter fare amount">
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label><i class="fas fa-tag"></i> Flight Class <span class="required">*</span></label>
+                    <select name="flight_class" required>
+                        <option value="">Select Flight Class</option>
+                        <option value="Economy">Economy</option>
+                        <option value="Premium Economy">Premium Economy</option>
+                        <option value="Business">Business</option>
+                        <option value="First Class">First Class</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">
+                <i class="fas fa-plus-circle"></i> Create Flight Route
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

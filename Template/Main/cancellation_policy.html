@@ -1,0 +1,369 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation Policy - Book_It_Now</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(to bottom, #ccffcc, #ffffff);
+        }
+
+        header {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            color: white;
+            padding: 3em 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 0.3em;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 3em auto;
+            padding: 0 20px;
+        }
+
+        .content-box {
+            background: white;
+            padding: 3em;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2em;
+        }
+
+        .section {
+            margin-bottom: 2.5em;
+        }
+
+        .section h2 {
+            color: #16a085;
+            font-size: 1.8em;
+            margin-bottom: 1em;
+            padding-bottom: 0.5em;
+            border-bottom: 3px solid #1abc9c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #1abc9c;
+            font-size: 1.4em;
+            margin: 1.5em 0 0.8em;
+        }
+
+        .section p {
+            margin-bottom: 1em;
+            color: #555;
+        }
+
+        .section ul {
+            margin-left: 2em;
+            margin-bottom: 1em;
+        }
+
+        .section ul li {
+            margin-bottom: 0.8em;
+            color: #555;
+        }
+
+        .policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5em 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .policy-table th {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .policy-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .policy-table tr:nth-child(even) {
+            background: #d1fae5;
+        }
+
+        .policy-table tr:hover {
+            background: #a7f3d0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5em;
+            margin: 1.5em 0;
+            border-radius: 8px;
+        }
+
+        .warning-box strong {
+            color: #f59e0b;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 1.5em;
+            margin: 1.5em 0;
+            border-radius: 8px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 2em 0;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(22, 160, 133, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(22, 160, 133, 0.4);
+        }
+
+        .btn-container {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-times-circle"></i> Cancellation Policy</h1>
+        <p>Important information about booking cancellations and refunds</p>
+    </header>
+
+    <div class="container">
+        <div class="content-box">
+            <div class="section">
+                <h2><i class="fas fa-info-circle"></i> General Policy</h2>
+                <p>At Book_It_Now, we understand that plans can change. This Cancellation Policy outlines the terms and conditions for canceling bookings made through our platform.</p>
+                <div class="warning-box">
+                    <strong>Important:</strong> Cancellation charges vary based on the time of cancellation and the service provider's policy. Please read this policy carefully before making a booking.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-bus"></i> Bus Ticket Cancellation</h2>
+                <h3>Cancellation Charges</h3>
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Time Before Departure</th>
+                            <th>Cancellation Charge</th>
+                            <th>Refund Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>More than 24 hours</td>
+                            <td>10% of ticket price</td>
+                            <td>90% refund</td>
+                        </tr>
+                        <tr>
+                            <td>12-24 hours</td>
+                            <td>25% of ticket price</td>
+                            <td>75% refund</td>
+                        </tr>
+                        <tr>
+                            <td>6-12 hours</td>
+                            <td>50% of ticket price</td>
+                            <td>50% refund</td>
+                        </tr>
+                        <tr>
+                            <td>Less than 6 hours</td>
+                            <td>No refund</td>
+                            <td>0% refund</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-train"></i> Train Ticket Cancellation</h2>
+                <h3>Cancellation Charges</h3>
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Time Before Departure</th>
+                            <th>Cancellation Charge</th>
+                            <th>Refund Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>More than 48 hours</td>
+                            <td>5% of ticket price</td>
+                            <td>95% refund</td>
+                        </tr>
+                        <tr>
+                            <td>24-48 hours</td>
+                            <td>20% of ticket price</td>
+                            <td>80% refund</td>
+                        </tr>
+                        <tr>
+                            <td>12-24 hours</td>
+                            <td>40% of ticket price</td>
+                            <td>60% refund</td>
+                        </tr>
+                        <tr>
+                            <td>Less than 12 hours</td>
+                            <td>No refund</td>
+                            <td>0% refund</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-plane"></i> Flight Ticket Cancellation</h2>
+                <h3>Cancellation Charges</h3>
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Time Before Departure</th>
+                            <th>Cancellation Charge</th>
+                            <th>Refund Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>More than 72 hours</td>
+                            <td>15% of ticket price</td>
+                            <td>85% refund</td>
+                        </tr>
+                        <tr>
+                            <td>48-72 hours</td>
+                            <td>30% of ticket price</td>
+                            <td>70% refund</td>
+                        </tr>
+                        <tr>
+                            <td>24-48 hours</td>
+                            <td>50% of ticket price</td>
+                            <td>50% refund</td>
+                        </tr>
+                        <tr>
+                            <td>Less than 24 hours</td>
+                            <td>No refund</td>
+                            <td>0% refund</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-ship"></i> Launch Ticket Cancellation</h2>
+                <h3>Cancellation Charges</h3>
+                <table class="policy-table">
+                    <thead>
+                        <tr>
+                            <th>Time Before Departure</th>
+                            <th>Cancellation Charge</th>
+                            <th>Refund Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>More than 24 hours</td>
+                            <td>10% of ticket price</td>
+                            <td>90% refund</td>
+                        </tr>
+                        <tr>
+                            <td>12-24 hours</td>
+                            <td>25% of ticket price</td>
+                            <td>75% refund</td>
+                        </tr>
+                        <tr>
+                            <td>6-12 hours</td>
+                            <td>50% of ticket price</td>
+                            <td>50% refund</td>
+                        </tr>
+                        <tr>
+                            <td>Less than 6 hours</td>
+                            <td>No refund</td>
+                            <td>0% refund</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-clipboard-list"></i> Cancellation Process</h2>
+                <p>To cancel your booking:</p>
+                <ul>
+                    <li>Log in to your Book_It_Now account</li>
+                    <li>Go to "Booking History"</li>
+                    <li>Select the booking you wish to cancel</li>
+                    <li>Click on "Cancel Ticket"</li>
+                    <li>Confirm the cancellation</li>
+                </ul>
+                <div class="info-box">
+                    <strong>Note:</strong> Refunds will be processed within 7-10 business days to the original payment method.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-exclamation-triangle"></i> Important Notes</h2>
+                <ul>
+                    <li>Cancellation charges are calculated based on the departure time, not the booking time</li>
+                    <li>Service provider policies may vary and could be more restrictive</li>
+                    <li>No-show passengers are not eligible for any refund</li>
+                    <li>Promotional or discounted tickets may have different cancellation terms</li>
+                    <li>Processing fees are non-refundable</li>
+                    <li>Force majeure events may have special cancellation provisions</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-envelope"></i> Contact Support</h2>
+                <p>For assistance with cancellations or refund inquiries, please contact our customer support:</p>
+                <ul>
+                    <li>Email: support@bookitnow.com</li>
+                    <li>Phone: +880-XXX-XXXXXX</li>
+                    <li>Visit our Contact Us page</li>
+                </ul>
+            </div>
+
+            <div class="btn-container">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'Main' %}" class="back-btn"><i class="fas fa-home"></i> Back to Home</a>
+                {% else %}
+                    <a href="{% url 'Home' %}" class="back-btn"><i class="fas fa-home"></i> Back to Home</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,953 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}
+Travel Experiences Forum | Share Your Adventures
+{% endblock %}
+
+{% block content %}
+<script>
+    function react(experienceId, reactionType) {
+        fetch(`/add-reaction/${experienceId}/${reactionType}/`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById(`like-count-${experienceId}`).textContent = data.like_count;
+                document.getElementById(`dislike-count-${experienceId}`).textContent = data.dislike_count;
+
+                // Update button styles to show user's current reaction
+                const likeBtn = document.getElementById(`like-btn-${experienceId}`);
+                const dislikeBtn = document.getElementById(`dislike-btn-${experienceId}`);
+
+                if (reactionType === 'like') {
+                    likeBtn.classList.toggle('active-reaction');
+                    dislikeBtn.classList.remove('active-reaction');
+                } else {
+                    dislikeBtn.classList.toggle('active-reaction');
+                    likeBtn.classList.remove('active-reaction');
+                }
+            });
+    }
+
+    function toggleComments(experienceId) {
+        const commentsSection = document.getElementById(`comments-${experienceId}`);
+        commentsSection.classList.toggle('show-comments');
+    }
+
+    function reactToComment(commentId, reactionType) {
+        fetch(`/add-comment-reaction/${commentId}/${reactionType}/`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById(`comment-like-count-${commentId}`).textContent = data.like_count;
+                document.getElementById(`comment-dislike-count-${commentId}`).textContent = data.dislike_count;
+
+                const likeBtn = document.getElementById(`comment-like-btn-${commentId}`);
+                const dislikeBtn = document.getElementById(`comment-dislike-btn-${commentId}`);
+
+                // Update active states based on user reaction
+                if (data.user_reaction === 'like') {
+                    likeBtn.classList.add('active-reaction');
+                    dislikeBtn.classList.remove('active-reaction');
+                } else if (data.user_reaction === 'dislike') {
+                    dislikeBtn.classList.add('active-reaction');
+                    likeBtn.classList.remove('active-reaction');
+                } else {
+                    likeBtn.classList.remove('active-reaction');
+                    dislikeBtn.classList.remove('active-reaction');
+                }
+            });
+    }
+
+    function toggleReplyForm(commentId) {
+        const replyForm = document.getElementById(`reply-form-${commentId}`);
+        replyForm.classList.toggle('show-reply-form');
+    }
+</script>
+
+<style>
+    .forum-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .forum-header {
+        text-align: center;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .forum-header h1 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .forum-header p {
+        color: #7f8c8d;
+        font-size: 1.1rem;
+    }
+
+    .share-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+    }
+
+    .share-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        color: white;
+    }
+
+    .experience-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 25px;
+        margin-bottom: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+    }
+
+    .experience-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .experience-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .user-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #3498db;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-right: 15px;
+    }
+
+    .user-info {
+        flex-grow: 1;
+    }
+
+    .user-info h2 {
+        margin: 0 0 5px 0;
+        color: #2c3e50;
+        font-size: 1.4rem;
+    }
+
+    .post-date {
+        color: #95a5a6;
+        font-size: 0.9rem;
+    }
+
+    .experience-content {
+        margin-bottom: 20px;
+    }
+
+    .experience-content p {
+        line-height: 1.6;
+        color: #34495e;
+        font-size: 1.05rem;
+        max-height: 100px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .experience-content p.expanded {
+        max-height: none;
+    }
+
+    .read-more-btn {
+        color: #3498db;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        background: none;
+        border: none;
+        padding: 5px 0;
+        margin-top: 5px;
+    }
+
+    .read-more-btn:hover {
+        text-decoration: underline;
+    }
+
+    .media-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .media-item {
+        position: relative;
+        cursor: pointer;
+        border-radius: 8px;
+        overflow: hidden;
+        aspect-ratio: 1;
+    }
+
+    .media-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .media-item:hover img {
+        transform: scale(1.05);
+    }
+
+    .media-item video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .media-count-badge {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    /* Full screen modal */
+    .fullscreen-modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        animation: fadeIn 0.3s ease;
+    }
+
+    .fullscreen-modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .fullscreen-content {
+        max-width: 90%;
+        max-height: 90%;
+        position: relative;
+    }
+
+    .fullscreen-content img,
+    .fullscreen-content video {
+        max-width: 100%;
+        max-height: 90vh;
+        object-fit: contain;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10000;
+    }
+
+    .modal-close:hover {
+        color: #ccc;
+    }
+
+    .modal-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.3);
+        color: white;
+        font-size: 30px;
+        padding: 15px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+        user-select: none;
+    }
+
+    .modal-nav:hover {
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    .modal-prev {
+        left: 20px;
+    }
+
+    .modal-next {
+        right: 20px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #ecf0f1;
+    }
+
+    .reaction-buttons {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .reaction-btn {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 20px;
+        padding: 6px 12px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .reaction-btn:hover {
+        background: #e9ecef;
+    }
+
+    .active-reaction {
+        background: #e3f2fd;
+        border-color: #bbdefb;
+    }
+
+    .comment-toggle {
+        background: none;
+        border: none;
+        color: #3498db;
+        cursor: pointer;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .delete-form {
+        margin: 0;
+    }
+
+    .delete-btn {
+        background: #ffebee;
+        color: #e53935;
+        border: 1px solid #ffcdd2;
+        border-radius: 20px;
+        padding: 6px 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .delete-btn:hover {
+        background: #ffcdd2;
+    }
+
+    .edit-btn {
+        background: #e3f2fd;
+        color: #1976d2;
+        border: 1px solid #bbdefb;
+        border-radius: 20px;
+        padding: 6px 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-right: 8px;
+    }
+
+    .edit-btn:hover {
+        background: #bbdefb;
+        color: #1565c0;
+    }
+
+    .post-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .comment-delete-btn {
+        background: none;
+        border: none;
+        color: #e53935;
+        cursor: pointer;
+        font-size: 0.85rem;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+
+    .comment-delete-btn:hover {
+        background: #ffebee;
+    }
+
+    .comment-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+    }
+
+    .comment-reaction-btn {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 15px;
+        padding: 4px 10px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 0.85rem;
+    }
+
+    .comment-reaction-btn:hover {
+        background: #e9ecef;
+    }
+
+    .comment-reaction-btn.active-reaction {
+        background: #e3f2fd;
+        border-color: #bbdefb;
+    }
+
+    .reply-btn {
+        background: none;
+        border: none;
+        color: #3498db;
+        cursor: pointer;
+        font-size: 0.85rem;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+
+    .reply-btn:hover {
+        background: #e3f2fd;
+    }
+
+    .reply-form {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .show-reply-form {
+        max-height: 200px;
+    }
+
+    .reply-input-container {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .reply-input {
+        flex-grow: 1;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 15px;
+        font-family: inherit;
+        font-size: 0.9rem;
+    }
+
+    .reply-submit {
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 15px;
+        padding: 8px 16px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        font-size: 0.9rem;
+    }
+
+    .reply-submit:hover {
+        background: #2980b9;
+    }
+
+    .replies-container {
+        margin-left: 40px;
+        margin-top: 10px;
+    }
+
+    .reply {
+        display: flex;
+        margin-bottom: 10px;
+        padding: 10px;
+        background: #ffffff;
+        border-radius: 8px;
+        border-left: 3px solid #3498db;
+    }
+
+    .reply-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #9b59b6;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.8rem;
+        margin-right: 10px;
+        flex-shrink: 0;
+    }
+
+    .reply-content {
+        flex-grow: 1;
+    }
+
+    .reply-author {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 4px;
+        font-size: 0.9rem;
+    }
+
+    .reply-text {
+        color: #34495e;
+        line-height: 1.4;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .reply-delete-btn {
+        background: none;
+        border: none;
+        color: #e53935;
+        cursor: pointer;
+        font-size: 0.8rem;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+
+    .reply-delete-btn:hover {
+        background: #ffebee;
+    }
+
+    .comments-section {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+    }
+
+    .show-comments {
+        max-height: 1000px;
+    }
+
+    .comments-container {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #ecf0f1;
+    }
+
+    .comment {
+        display: flex;
+        margin-bottom: 15px;
+        padding: 12px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .comment-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #e74c3c;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.9rem;
+        margin-right: 12px;
+        flex-shrink: 0;
+    }
+
+    .comment-content {
+        flex-grow: 1;
+    }
+
+    .comment-author {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 4px;
+    }
+
+    .comment-text {
+        color: #34495e;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    .comment-form {
+        display: flex;
+        margin-top: 15px;
+        gap: 10px;
+    }
+
+    .comment-input {
+        flex-grow: 1;
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        font-family: inherit;
+        resize: vertical;
+        min-height: 40px;
+    }
+
+    .comment-submit {
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .comment-submit:hover {
+        background: #2980b9;
+    }
+
+    .empty-forum {
+        text-align: center;
+        padding: 40px;
+        color: #7f8c8d;
+    }
+
+    .empty-forum i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        display: block;
+        color: #bdc3c7;
+    }
+</style>
+
+<div class="forum-container">
+    <div class="forum-header">
+        <h1>Travel Experiences Forum</h1>
+        <p>Share your adventures, connect with fellow travelers, and get inspired for your next journey</p>
+    </div>
+
+    <a href="{% url 'share_experience' %}" class="share-btn">
+        <i class="fas fa-plus-circle"></i> Share Your Experience
+    </a>
+
+    {% if experiences %}
+        {% for experience in experiences %}
+        <div class="experience-card">
+            <div class="experience-header">
+                <div class="user-avatar">
+                    {{ experience.user.username|first|upper }}
+                </div>
+                <div class="user-info">
+                    <h2>{{ experience.title }}</h2>
+                    <div class="post-date">
+                        By {{ experience.user.username }} on {{ experience.created_at|date:"F j, Y" }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-content">
+                <p id="desc-{{ experience.id }}">{{ experience.description }}</p>
+                {% if experience.description|length > 200 %}
+                <button class="read-more-btn" onclick="toggleDescription({{ experience.id }})">
+                    <span id="read-more-text-{{ experience.id }}">Read more...</span>
+                </button>
+                {% endif %}
+
+                {% if experience.media_files.all %}
+                <div class="media-container">
+                    {% for media in experience.media_files.all|slice:":4" %}
+                    <div class="media-item" onclick="openFullscreen({{ experience.id }}, {{ forloop.counter0 }})">
+                        {% if media.media_type == 'photo' %}
+                        <img src="{{ media.file.url }}" alt="Travel Photo">
+                        {% else %}
+                        <video>
+                            <source src="{{ media.file.url }}" type="video/mp4">
+                        </video>
+                        {% endif %}
+                        {% if forloop.last and experience.media_files.count > 4 %}
+                        <div class="media-count-badge">+{{ experience.media_files.count|add:"-4" }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="action-buttons">
+                <div class="reaction-buttons">
+                    <button id="like-btn-{{ experience.id }}" class="reaction-btn" onclick="react({{ experience.id }}, 'like')">
+                        <span>👍</span>
+                        <span id="like-count-{{ experience.id }}">{{ experience.like_count }}</span>
+                    </button>
+                    <button id="dislike-btn-{{ experience.id }}" class="reaction-btn" onclick="react({{ experience.id }}, 'dislike')">
+                        <span>👎</span>
+                        <span id="dislike-count-{{ experience.id }}">{{ experience.dislike_count }}</span>
+                    </button>
+
+                    <button class="comment-toggle" onclick="toggleComments({{ experience.id }})">
+                        <i class="far fa-comment"></i>
+                        {{ experience.comments.count }} Comments
+                    </button>
+                </div>
+
+                <div class="post-actions">
+                    {% if request.user == experience.user %}
+                    <a href="{% url 'edit_experience' experience.id %}" class="edit-btn">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    {% endif %}
+                    
+                    {% if request.user == experience.user or request.user.is_employee %}
+                    <form class="delete-form" action="{% url 'delete_experience' experience.id %}" method="POST" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div id="comments-{{ experience.id }}" class="comments-section">
+                <div class="comments-container">
+                    {% for comment in experience.comments.all %}
+                    <div class="comment">
+                        <div class="comment-avatar">
+                            {{ comment.user.username|first|upper }}
+                        </div>
+                        <div class="comment-content">
+                            <div class="comment-author">{{ comment.user.username }}</div>
+                            <p class="comment-text">{{ comment.text }}</p>
+                            
+                            <div class="comment-actions">
+                                <button id="comment-like-btn-{{ comment.id }}" class="comment-reaction-btn" onclick="reactToComment({{ comment.id }}, 'like')">
+                                    <span>👍</span>
+                                    <span id="comment-like-count-{{ comment.id }}">{{ comment.like_count }}</span>
+                                </button>
+                                <button id="comment-dislike-btn-{{ comment.id }}" class="comment-reaction-btn" onclick="reactToComment({{ comment.id }}, 'dislike')">
+                                    <span>👎</span>
+                                    <span id="comment-dislike-count-{{ comment.id }}">{{ comment.dislike_count }}</span>
+                                </button>
+                                <button class="reply-btn" onclick="toggleReplyForm({{ comment.id }})">
+                                    <i class="fas fa-reply"></i> Reply
+                                </button>
+                            </div>
+
+                            <!-- Reply Form -->
+                            <div id="reply-form-{{ comment.id }}" class="reply-form">
+                                <form class="reply-input-container" method="POST" action="{% url 'add_comment_reply' comment.id %}">
+                                    {% csrf_token %}
+                                    <input type="text" class="reply-input" name="reply" placeholder="Write a reply..." required>
+                                    <button type="submit" class="reply-submit">Reply</button>
+                                </form>
+                            </div>
+
+                            <!-- Replies -->
+                            {% if comment.replies.all %}
+                            <div class="replies-container">
+                                {% for reply in comment.replies.all %}
+                                <div class="reply">
+                                    <div class="reply-avatar">
+                                        {{ reply.user.username|first|upper }}
+                                    </div>
+                                    <div class="reply-content">
+                                        <div class="reply-author">{{ reply.user.username }}</div>
+                                        <p class="reply-text">{{ reply.text }}</p>
+                                    </div>
+                                    {% if request.user == reply.user or request.user == comment.user or request.user == experience.user or request.user.is_employee %}
+                                    <form action="{% url 'delete_reply' reply.id %}" method="POST" style="margin: 0;" onsubmit="return confirm('Delete this reply?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="reply-delete-btn" title="Delete reply">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </form>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% if request.user == comment.user or request.user == experience.user or request.user.is_employee %}
+                        <form action="{% url 'delete_comment' comment.id %}" method="POST" style="margin: 0;" onsubmit="return confirm('Delete this comment and all its replies?');">
+                            {% csrf_token %}
+                            <button type="submit" class="comment-delete-btn" title="Delete comment">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </form>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <form class="comment-form" method="POST" action="{% url 'add_comment' experience.id %}">
+                        {% csrf_token %}
+                        <textarea class="comment-input" name="comment" placeholder="Add a comment..." required></textarea>
+                        <button type="submit" class="comment-submit">Post</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-forum">
+            <i class="fas fa-compass"></i>
+            <h3>No experiences yet</h3>
+            <p>Be the first to share your travel story!</p>
+            <a href="{% url 'share_experience' %}" class="share-btn">Share Your Experience</a>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    // Initialize tooltips and other interactive elements
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add subtle animation to cards when page loads
+        const cards = document.querySelectorAll('.experience-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(20px)";
+            setTimeout(() => {
+                card.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+            }, 100 * index);
+        });
+
+        // Initialize comment sections for posts with comments
+        {% for experience in experiences %}
+            {% if experience.comments.count > 0 %}
+            document.getElementById('comments-{{ experience.id }}').classList.add('show-comments');
+            {% endif %}
+        {% endfor %}
+    });
+    
+    // Toggle description read more/less
+    function toggleDescription(expId) {
+        const desc = document.getElementById(`desc-${expId}`);
+        const btn = document.getElementById(`read-more-text-${expId}`);
+        
+        if (desc.classList.contains('expanded')) {
+            desc.classList.remove('expanded');
+            btn.textContent = 'Read more...';
+        } else {
+            desc.classList.add('expanded');
+            btn.textContent = 'Read less';
+        }
+    }
+    
+    // Fullscreen image/video viewer
+    let currentExperienceId = null;
+    let currentMediaIndex = 0;
+    let allMedia = {};
+    
+    // Store all media for each experience
+    {% for experience in experiences %}
+        allMedia[{{ experience.id }}] = [
+            {% for media in experience.media_files.all %}
+                {
+                    type: '{{ media.media_type }}',
+                    url: '{{ media.file.url }}'
+                }{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ];
+    {% endfor %}
+    
+    function openFullscreen(expId, index) {
+        currentExperienceId = expId;
+        currentMediaIndex = index;
+        showFullscreenMedia();
+    }
+    
+    function showFullscreenMedia() {
+        const modal = document.getElementById('fullscreenModal');
+        const content = document.getElementById('fullscreenContent');
+        const media = allMedia[currentExperienceId][currentMediaIndex];
+        
+        if (media.type === 'photo') {
+            content.innerHTML = `<img src="${media.url}" alt="Full screen photo">`;
+        } else {
+            content.innerHTML = `<video controls autoplay><source src="${media.url}" type="video/mp4"></video>`;
+        }
+        
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeFullscreen() {
+        const modal = document.getElementById('fullscreenModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    
+    function navigateMedia(direction) {
+        const mediaCount = allMedia[currentExperienceId].length;
+        currentMediaIndex = (currentMediaIndex + direction + mediaCount) % mediaCount;
+        showFullscreenMedia();
+    }
+    
+    // Close on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeFullscreen();
+        } else if (e.key === 'ArrowLeft') {
+            if (document.getElementById('fullscreenModal').classList.contains('active')) {
+                navigateMedia(-1);
+            }
+        } else if (e.key === 'ArrowRight') {
+            if (document.getElementById('fullscreenModal').classList.contains('active')) {
+                navigateMedia(1);
+            }
+        }
+    });
+</script>
+
+<!-- Fullscreen Modal -->
+<div id="fullscreenModal" class="fullscreen-modal" onclick="closeFullscreen()">
+    <span class="modal-close" onclick="closeFullscreen()">&times;</span>
+    <span class="modal-nav modal-prev" onclick="event.stopPropagation(); navigateMedia(-1)">&#10094;</span>
+    <div id="fullscreenContent" class="fullscreen-content" onclick="event.stopPropagation()"></div>
+    <span class="modal-nav modal-next" onclick="event.stopPropagation(); navigateMedia(1)">&#10095;</span>
+</div>
+
+{% endblock %}

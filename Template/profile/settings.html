@@ -1,0 +1,331 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}Settings - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e8f4f8 0%, #f0f4ff 100%);
+        min-height: 100vh;
+    }
+
+    .settings-wrapper {
+        padding: 60px 20px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #2c5f7c;
+        margin: 0 0 10px 0;
+    }
+
+    .page-header p {
+        font-size: 16px;
+        color: #64748b;
+    }
+
+    .back-btn {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 12px 24px;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+    }
+
+    .back-btn:hover {
+        background: #e2e8f0;
+        transform: translateY(-2px);
+    }
+
+    .settings-card {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .settings-section {
+        margin-bottom: 35px;
+        padding-bottom: 35px;
+        border-bottom: 2px solid #f1f5f9;
+    }
+
+    .settings-section:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .setting-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .setting-item:last-child {
+        border-bottom: none;
+    }
+
+    .setting-info {
+        flex-grow: 1;
+    }
+
+    .setting-label {
+        font-size: 16px;
+        font-weight: 600;
+        color: #334155;
+        margin: 0 0 5px 0;
+    }
+
+    .setting-description {
+        font-size: 14px;
+        color: #94a3b8;
+        margin: 0;
+    }
+
+    .toggle-switch {
+        position: relative;
+        width: 60px;
+        height: 30px;
+    }
+
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #cbd5e1;
+        transition: 0.4s;
+        border-radius: 30px;
+    }
+
+    .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 22px;
+        width: 22px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+    }
+
+    input:checked + .toggle-slider {
+        background-color: #6ba3d4;
+    }
+
+    input:checked + .toggle-slider:before {
+        transform: translateX(30px);
+    }
+
+    .select-wrapper {
+        position: relative;
+        min-width: 200px;
+    }
+
+    .select-wrapper select {
+        width: 100%;
+        padding: 10px 35px 10px 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #334155;
+        background: white;
+        cursor: pointer;
+        appearance: none;
+        transition: all 0.3s ease;
+    }
+
+    .select-wrapper select:hover {
+        border-color: #6ba3d4;
+    }
+
+    .select-wrapper select:focus {
+        outline: none;
+        border-color: #6ba3d4;
+        box-shadow: 0 0 0 3px rgba(107, 163, 212, 0.1);
+    }
+
+    .select-wrapper::after {
+        content: '▼';
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .save-btn {
+        background: linear-gradient(135deg, #6ba3d4 0%, #7eb8dd 100%);
+        color: white;
+        padding: 16px 40px;
+        font-size: 17px;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(107, 163, 212, 0.3);
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .save-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(107, 163, 212, 0.4);
+    }
+
+    @media (max-width: 768px) {
+        .setting-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .select-wrapper {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="settings-wrapper">
+    <div class="page-header">
+        <h1>⚙️ Settings</h1>
+        <p>Customize your account preferences</p>
+    </div>
+
+    <a href="{% url 'Profile_Management' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Profile
+    </a>
+
+    <form method="POST" class="settings-card">
+        {% csrf_token %}
+        
+        <div class="settings-section">
+            <h2 class="section-title">🌍 Language & Region</h2>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Language</div>
+                    <p class="setting-description">Choose your preferred language</p>
+                </div>
+                <div class="select-wrapper">
+                    <select name="language">
+                        <option value="en" {% if settings.language == 'en' %}selected{% endif %}>English</option>
+                        <option value="bn" {% if settings.language == 'bn' %}selected{% endif %}>Bengali</option>
+                        <option value="hi" {% if settings.language == 'hi' %}selected{% endif %}>Hindi</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Region</div>
+                    <p class="setting-description">Set your current region</p>
+                </div>
+                <div class="select-wrapper">
+                    <select name="region">
+                        <option value="BD" {% if settings.region == 'BD' %}selected{% endif %}>Bangladesh</option>
+                        <option value="IN" {% if settings.region == 'IN' %}selected{% endif %}>India</option>
+                        <option value="PK" {% if settings.region == 'PK' %}selected{% endif %}>Pakistan</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2 class="section-title">🔔 Notification Preferences</h2>
+            
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Email Notifications</div>
+                    <p class="setting-description">Receive updates via email</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" name="email_notifications" {% if settings.email_notifications %}checked{% endif %}>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">SMS Notifications</div>
+                    <p class="setting-description">Get text message alerts</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" name="sms_notifications" {% if settings.sms_notifications %}checked{% endif %}>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Booking Alerts</div>
+                    <p class="setting-description">Notifications about your bookings</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" name="booking_alerts" {% if settings.booking_alerts %}checked{% endif %}>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-info">
+                    <div class="setting-label">Promotional Emails</div>
+                    <p class="setting-description">Receive offers and deals</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" name="promotional_emails" {% if settings.promotional_emails %}checked{% endif %}>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="save-btn">
+            <i class="fas fa-save"></i> Save Settings
+        </button>
+    </form>
+</div>
+{% endblock %}

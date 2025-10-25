@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ticket Confirmation{% endblock %}
+
+{% block extra_css %}
+<style>
+        main {
+            padding: 20px;
+            background-color: #f9fafb;
+            min-height: calc(100vh - 200px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #000000;
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        .confirmation-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .confirmation-box::before {
+            content: '✓';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            font-size: 150px;
+            color: rgba(16, 185, 129, 0.1);
+            font-weight: bold;
+        }
+
+        .confirmation-box h2 {
+            color: #1e293b;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #10b981;
+        }
+
+        .ticket-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 30px;
+            margin-bottom: 15px;
+        }
+
+        .ticket-details p {
+            margin: 0;
+            font-size: 14px;
+            color: #475569;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e2e8f0;
+        }
+
+        .ticket-details p strong {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .ticket-details p span {
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .total-price {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .total-price strong {
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .total-price span {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        /* Pay Now Button */
+        .pay-now {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 10px;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pay-now:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+        }
+
+        .pay-now:active {
+            transform: translateY(-1px);
+        }
+
+        /* Cancel Ticket Button */
+        .cancel-ticket {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 10px;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cancel-ticket:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(239, 68, 68, 0.5);
+        }
+
+        .cancel-ticket:active {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        button:disabled:hover {
+            transform: none;
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>🎫 Ticket Confirmation</h1>
+
+    <!-- Confirmation Information Box -->
+    <div class="confirmation-box">
+        <h2>Your Ticket Details</h2>
+        
+        <div class="ticket-details">
+            <p><strong>Passenger Name</strong><span>{{ name }}</span></p>
+            <p><strong>Email Address</strong><span>{{ email }}</span></p>
+            <p><strong>Route</strong><span>{{ route.origin }} → {{ route.destination }}</span></p>
+            <p><strong>Bus Operator</strong><span>{{ route.operator.name }}</span></p>
+            <p><strong>Bus Number</strong><span>{{ route.bus_number }}</span></p>
+            <p><strong>Bus Type</strong><span>{{ route.get_bus_type_display }}</span></p>
+            <p><strong>Departure Time</strong><span>{{ route.departure_time|date:"M d, Y - h:i A" }}</span></p>
+            <p><strong>Booking Status</strong><span style="color: {% if booking.status == 'paid' %}#10b981{% elif booking.status == 'reserved' %}#f59e0b{% else %}#ef4444{% endif %}; text-transform: capitalize;">{{ booking.status }}</span></p>
+            <p><strong>Seats Reserved</strong><span>{{ booking.seats }} Seat(s)</span></p>
+            <p><strong>Seat Numbers</strong><span>{{ booking.seat_numbers }}</span></p>
+        </div>
+
+        <div class="total-price">
+            <strong>Total Amount</strong>
+            <span>৳{{ total_price }}</span>
+        </div>
+
+        <!-- Payment and Cancellation Buttons -->
+        {% if booking.status == 'reserved' %}
+        <div class="action-buttons">
+            <button class="pay-now" onclick="window.location.href='{% url 'payment_page' booking.id %}'">💳 Pay Now</button>
+            <button class="cancel-ticket" onclick="window.location.href='{% url 'cancel_ticket' booking.id %}'">❌ Cancel Ticket</button>
+        </div>
+        {% elif booking.status == 'paid' %}
+        <div class="action-buttons">
+            <button class="pay-now" disabled>✓ Payment Completed</button>
+        </div>
+        {% elif booking.status == 'canceled' %}
+        <div class="action-buttons">
+            <button class="cancel-ticket" disabled>Ticket Canceled</button>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}

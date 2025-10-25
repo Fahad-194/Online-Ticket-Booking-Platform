@@ -1,0 +1,244 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}Payment Help - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        min-height: 100vh;
+    }
+
+    .help-wrapper {
+        padding: 60px 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #166534;
+        margin: 0 0 10px 0;
+    }
+
+    .back-btn {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 12px 24px;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+    }
+
+    .back-btn:hover {
+        background: #e2e8f0;
+        transform: translateY(-2px);
+    }
+
+    .help-section {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #166534;
+        margin: 0 0 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .payment-methods {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    }
+
+    .payment-card {
+        background: #f0fdf4;
+        padding: 20px;
+        border-radius: 12px;
+        border: 2px solid #bbf7d0;
+        text-align: center;
+    }
+
+    .payment-card h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #166534;
+        margin: 10px 0 5px 0;
+    }
+
+    .faq-item {
+        margin-bottom: 20px;
+        padding: 20px;
+        background: #f0fdf4;
+        border-radius: 12px;
+        border-left: 5px solid #22c55e;
+    }
+
+    .faq-item h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #166534;
+        margin: 0 0 10px 0;
+    }
+
+    .faq-item p {
+        font-size: 15px;
+        color: #14532d;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .security-badge {
+        background: #dcfce7;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .security-badge h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #166534;
+        margin: 10px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="help-wrapper">
+    <div class="page-header">
+        <h1>💳 Payment Help</h1>
+        <p>Secure payment options and refund information</p>
+    </div>
+
+    <a href="{% url 'help_center' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Help Center
+    </a>
+
+    <div class="help-section">
+        <h2 class="section-title">💰 Payment Methods</h2>
+        <p style="margin-bottom: 20px; color: #64748b;">We accept multiple secure payment methods:</p>
+        
+        <div class="payment-methods">
+            <div class="payment-card">
+                <div style="font-size: 40px;">💳</div>
+                <h4>Credit/Debit Cards</h4>
+                <p style="font-size: 13px; color: #64748b;">Visa, Mastercard, Amex</p>
+            </div>
+            <div class="payment-card">
+                <div style="font-size: 40px;">📱</div>
+                <h4>bKash</h4>
+                <p style="font-size: 13px; color: #64748b;">Mobile Banking</p>
+            </div>
+            <div class="payment-card">
+                <div style="font-size: 40px;">🚀</div>
+                <h4>Rocket</h4>
+                <p style="font-size: 13px; color: #64748b;">DBBL Mobile Banking</p>
+            </div>
+            <div class="payment-card">
+                <div style="font-size: 40px;">🏦</div>
+                <h4>Nagad</h4>
+                <p style="font-size: 13px; color: #64748b;">Digital Payment</p>
+            </div>
+        </div>
+
+        <div class="security-badge">
+            <div style="font-size: 50px;">🔒</div>
+            <h4>256-bit SSL Encryption</h4>
+            <p style="color: #14532d; margin: 0;">All transactions are secured with bank-level encryption</p>
+        </div>
+    </div>
+
+    <div class="help-section">
+        <h2 class="section-title">❓ Payment FAQs</h2>
+        
+        <div class="faq-item">
+            <h4>Is my payment information secure?</h4>
+            <p>Yes! We use industry-standard 256-bit SSL encryption to protect your payment information. We never store your complete card details on our servers.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>Why was my payment declined?</h4>
+            <p>Common reasons include:<br>
+            • Insufficient funds in your account<br>
+            • Incorrect card details entered<br>
+            • Card expired or blocked<br>
+            • Daily transaction limit exceeded<br>
+            Please verify your details and try again or contact your bank.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>Can I use promo codes?</h4>
+            <p>Yes! Enter your promo code in the "Apply Promo Code" field during checkout. The discount will be automatically applied to your total amount. Check the Offers & Discounts page for active promo codes.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>Will I receive a payment receipt?</h4>
+            <p>Yes, you'll receive a payment receipt via email immediately after successful payment. You can also download it from your Booking History.</p>
+        </div>
+    </div>
+
+    <div class="help-section">
+        <h2 class="section-title">💵 Refunds</h2>
+        
+        <div class="faq-item">
+            <h4>How do I request a refund?</h4>
+            <p>Refunds are automatically initiated when you cancel a booking. The refund amount depends on when you cancel relative to your departure time.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>How long does it take to receive my refund?</h4>
+            <p>• Credit/Debit Cards: 5-7 business days<br>
+            • Mobile Banking (bKash/Rocket/Nagad): 2-3 business days<br>
+            The exact time may vary depending on your bank or payment provider.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>What if I don't receive my refund?</h4>
+            <p>If you haven't received your refund within the expected timeframe, please contact our support team with your booking ID and payment details. We'll investigate and resolve the issue promptly.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>Are there any refund processing fees?</h4>
+            <p>A small processing fee (usually 2-5% of the booking amount) may be deducted from your refund. This covers payment gateway charges and is standard across the industry.</p>
+        </div>
+    </div>
+
+    <div class="help-section">
+        <h2 class="section-title">📞 Need More Help?</h2>
+        <p style="color: #64748b; margin-bottom: 20px;">If you're experiencing payment issues or have questions about refunds, our support team is here to help!</p>
+        
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="{% url 'contact_us' %}" style="background: #22c55e; color: white; padding: 12px 24px; border-radius: 20px; text-decoration: none; font-weight: 600;">
+                <i class="fas fa-envelope"></i> Contact Support
+            </a>
+            <a href="tel:+8801234567890" style="background: #10b981; color: white; padding: 12px 24px; border-radius: 20px; text-decoration: none; font-weight: 600;">
+                <i class="fas fa-phone"></i> Call Us
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

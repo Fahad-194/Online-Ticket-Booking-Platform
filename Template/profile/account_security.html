@@ -1,0 +1,295 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}Account Security - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        min-height: 100vh;
+    }
+
+    .security-wrapper {
+        padding: 60px 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #991b1b;
+        margin: 0 0 10px 0;
+    }
+
+    .back-btn {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 12px 24px;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+    }
+
+    .back-btn:hover {
+        background: #e2e8f0;
+        transform: translateY(-2px);
+    }
+
+    .security-section {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #991b1b;
+        margin: 0 0 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .security-tips {
+        display: grid;
+        gap: 15px;
+    }
+
+    .tip-card {
+        background: #fef2f2;
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 5px solid #ef4444;
+        display: flex;
+        gap: 15px;
+        align-items: start;
+    }
+
+    .tip-icon {
+        font-size: 30px;
+        flex-shrink: 0;
+    }
+
+    .tip-content h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #991b1b;
+        margin: 0 0 8px 0;
+    }
+
+    .tip-content p {
+        font-size: 15px;
+        color: #7f1d1d;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .warning-box {
+        background: #fff7ed;
+        border: 2px solid #fed7aa;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 20px;
+    }
+
+    .warning-box h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #9a3412;
+        margin: 0 0 10px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .warning-box ul {
+        margin: 0;
+        padding-left: 20px;
+        color: #78350f;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="security-wrapper">
+    <div class="page-header">
+        <h1>🔐 Account Security</h1>
+        <p>Keep your account safe and secure</p>
+    </div>
+
+    <a href="{% url 'help_center' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Help Center
+    </a>
+
+    <div class="security-section">
+        <h2 class="section-title">🛡️ Security Best Practices</h2>
+        
+        <div class="security-tips">
+            <div class="tip-card">
+                <div class="tip-icon">🔑</div>
+                <div class="tip-content">
+                    <h4>Use a Strong Password</h4>
+                    <p>Create a password with at least 8 characters, including uppercase, lowercase, numbers, and special characters. Avoid using common words or personal information.</p>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">🔄</div>
+                <div class="tip-content">
+                    <h4>Change Password Regularly</h4>
+                    <p>Update your password every 3-6 months to maintain security. Never reuse old passwords or use the same password across multiple sites.</p>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">📧</div>
+                <div class="tip-content">
+                    <h4>Verify Your Email</h4>
+                    <p>Keep your email address verified and up-to-date. This helps us send you important security alerts and allows password recovery if needed.</p>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">🚫</div>
+                <div class="tip-content">
+                    <h4>Never Share Your Password</h4>
+                    <p>Book It Now staff will NEVER ask for your password. Don't share it with anyone, including friends or family members.</p>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">🌐</div>
+                <div class="tip-content">
+                    <h4>Use Secure Connections</h4>
+                    <p>Always access your account from secure, private networks. Avoid using public Wi-Fi for transactions. Look for the padlock icon in your browser.</p>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">📱</div>
+                <div class="tip-content">
+                    <h4>Log Out After Use</h4>
+                    <p>Always log out when using shared or public computers. Enable automatic logout on your devices for added security.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{% url 'password_change' %}" class="action-btn">
+                <i class="fas fa-key"></i> Change Password
+            </a>
+            <a href="{% url 'edit_profile' %}" class="action-btn" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);">
+                <i class="fas fa-user-edit"></i> Update Email
+            </a>
+        </div>
+    </div>
+
+    <div class="security-section">
+        <h2 class="section-title">⚠️ Recognizing Scams</h2>
+        
+        <div class="warning-box">
+            <h4>🚨 Watch Out For:</h4>
+            <ul>
+                <li>Emails asking for your password or payment details</li>
+                <li>Suspicious links claiming to be from Book It Now</li>
+                <li>Offers that seem too good to be true</li>
+                <li>Requests for payment outside our official platform</li>
+                <li>Messages with urgent language or threats</li>
+            </ul>
+        </div>
+
+        <div class="tip-card" style="margin-top: 20px;">
+            <div class="tip-icon">✅</div>
+            <div class="tip-content">
+                <h4>How to Verify Official Communications</h4>
+                <p>Official emails from Book It Now will always come from @bookitnow.com domain. Check the sender's email address carefully. When in doubt, log in to your account directly through our website instead of clicking email links.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="security-section">
+        <h2 class="section-title">🔍 Account Activity</h2>
+        
+        <div class="tip-card">
+            <div class="tip-icon">👁️</div>
+            <div class="tip-content">
+                <h4>Monitor Your Account</h4>
+                <p>Regularly check your booking history and account activity. If you notice any suspicious transactions or unauthorized access, contact our support team immediately.</p>
+            </div>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon">🔔</div>
+            <div class="tip-content">
+                <h4>Enable Notifications</h4>
+                <p>Turn on email and SMS notifications in your settings to receive alerts about account activity, bookings, and security updates.</p>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{% url 'booking_history' %}" class="action-btn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">
+                <i class="fas fa-history"></i> View Booking History
+            </a>
+            <a href="{% url 'settings' %}" class="action-btn" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);">
+                <i class="fas fa-cog"></i> Notification Settings
+            </a>
+        </div>
+    </div>
+
+    <div class="security-section">
+        <h2 class="section-title">📞 Report Security Issues</h2>
+        <p style="color: #64748b; margin-bottom: 20px;">If you suspect unauthorized access to your account or encounter any security concerns, please contact us immediately:</p>
+        
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="{% url 'contact_us' %}" style="background: #ef4444; color: white; padding: 12px 24px; border-radius: 20px; text-decoration: none; font-weight: 600;">
+                <i class="fas fa-shield-alt"></i> Report Security Issue
+            </a>
+            <a href="tel:+8801234567890" style="background: #dc2626; color: white; padding: 12px 24px; border-radius: 20px; text-decoration: none; font-weight: 600;">
+                <i class="fas fa-phone"></i> Emergency Hotline
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

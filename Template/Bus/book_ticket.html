@@ -1,0 +1,523 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Select Your Seats{% endblock %}
+
+{% block extra_css %}
+<style>
+        main {
+            background-color: #f9fafb;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            min-height: calc(100vh - 200px);
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .page-header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .route-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .route-info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .route-info-item strong {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .route-info-item span {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .booking-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .seat-selection-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            border: 2px solid #ddd;
+        }
+        .legend-box.available {
+            background: white;
+        }
+        .legend-box.selected {
+            background: #28a745;
+            border-color: #28a745;
+        }
+        .legend-box.booked {
+            background: #dc3545;
+            border-color: #dc3545;
+        }
+        .bus-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding-left: calc(50% - 215px);
+        }
+        .driver-section {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+            max-width: 430px;
+            margin-bottom: 20px;
+        }
+        .driver-box {
+            background: #6c757d;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seat-row {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .seat-row .seat-pair {
+            display: flex;
+            gap: 25px;
+        }
+        
+        /* Corridor - visible gap between seat pairs */
+        .corridor {
+            width: 30px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .corridor::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, #e2e8f0 20%, #e2e8f0 80%, transparent);
+            transform: translateX(-50%);
+        }
+        .seat {
+            width: 70px;
+            height: 70px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .seat:hover:not(.booked) {
+            transform: scale(1.05);
+            border-color: #007bff;
+        }
+        .seat.selected {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        .seat.booked {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+            cursor: not-allowed;
+        }
+        .booking-summary {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        .summary-header {
+            background: linear-gradient(135deg, #007BFF 0%, #5A32A3 100%);
+            color: white;
+            padding: 15px;
+            margin: -25px -25px 20px -25px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 18px;
+            color: #007BFF;
+            padding-top: 15px;
+            margin-top: 10px;
+            border-top: 2px solid #007BFF;
+        }
+        .selected-seats-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        .seat-badge {
+            background: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        .passenger-form {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #007BFF;
+        }
+        .confirm-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        .confirm-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #007BFF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 968px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+            .booking-summary {
+                position: static;
+            }
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+            <h1>Select Your Seats</h1>
+            <div class="route-info">
+                <div class="route-info-item">
+                    <strong>ROUTE</strong>
+                    <span>{{ route.origin }} → {{ route.destination }}</span>
+                </div>
+                <div class="route-info-item">
+                    <strong>OPERATOR</strong>
+                    <span>{{ route.operator.name }}</span>
+                </div>
+                <div class="route-info-item">
+                    <strong>BUS NUMBER</strong>
+                    <span>{{ route.bus_number }}</span>
+                </div>
+                <div class="route-info-item">
+                    <strong>DEPARTURE</strong>
+                    <span>{{ route.departure_time|date:"M d, h:i A" }}</span>
+                </div>
+                <div class="route-info-item">
+                    <strong>BUS TYPE</strong>
+                    <span>{{ route.get_bus_type_display }}</span>
+                </div>
+                <div class="route-info-item">
+                    <strong>PRICE PER SEAT</strong>
+                    <span>৳{{ route.price }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-container">
+            <div class="seat-selection-section">
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-box available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box selected"></div>
+                        <span>Selected</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box booked"></div>
+                        <span>Booked</span>
+                    </div>
+                </div>
+
+                <div class="bus-layout">
+                    <div class="driver-section">
+                        <div class="driver-box">
+                            🚌 DRIVER
+                        </div>
+                    </div>
+
+                    <div id="seatsContainer"></div>
+                </div>
+
+                <a href="{% url 'Bus_Home' %}" class="back-link">← Back to Routes</a>
+            </div>
+
+            <div class="booking-summary">
+                <div class="summary-header">
+                    <h3>Booking Summary</h3>
+                </div>
+
+                <div class="summary-item">
+                    <span>Selected Seats:</span>
+                    <span id="seatCount">0</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>Seat Numbers:</span>
+                    <div class="selected-seats-list" id="selectedSeatsDisplay">
+                        <span style="color: #999;">No seats selected</span>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <span>Price per Seat:</span>
+                    <span>৳{{ route.price }}</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>Total Amount:</span>
+                    <span id="totalPrice">৳0</span>
+                </div>
+
+                <form method="POST" id="bookingForm">
+                    {% csrf_token %}
+                    <div class="passenger-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" value="{{ user.username }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" value="{{ user.email }}" required>
+                        </div>
+
+                        <input type="hidden" name="selected_seats" id="selectedSeatsInput">
+                    </div>
+
+                    <button type="submit" class="confirm-btn" id="confirmBtn" disabled>
+                        Proceed to Payment
+                    </button>
+                </form>
+            </div>
+        </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+        const pricePerSeat = {{ route.price }};
+        const totalSeats = {{ route.total_seats }};
+        const bookedSeats = {{ booked_seats|safe }};
+        let selectedSeats = [];
+
+        // Generate seat layout with corridor (2x2 layout)
+        function generateSeats() {
+            const container = document.getElementById('seatsContainer');
+            const rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K'];
+            const seatsPerRow = 4;
+
+            rows.forEach(row => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'seat-row';
+
+                // Left pair (2 seats)
+                const leftPair = document.createElement('div');
+                leftPair.className = 'seat-pair';
+                
+                for (let i = 1; i <= 2; i++) {
+                    const seatNumber = `${row}-${i}`;
+                    const seatDiv = document.createElement('div');
+                    seatDiv.className = 'seat';
+                    seatDiv.textContent = seatNumber;
+                    seatDiv.setAttribute('data-seat', seatNumber);
+
+                    if (bookedSeats.includes(seatNumber)) {
+                        seatDiv.classList.add('booked');
+                    } else {
+                        seatDiv.addEventListener('click', () => toggleSeat(seatNumber));
+                    }
+
+                    leftPair.appendChild(seatDiv);
+                }
+                
+                rowDiv.appendChild(leftPair);
+                
+                // Corridor
+                const corridor = document.createElement('div');
+                corridor.className = 'corridor';
+                rowDiv.appendChild(corridor);
+                
+                // Right pair (2 seats)
+                const rightPair = document.createElement('div');
+                rightPair.className = 'seat-pair';
+                
+                for (let i = 3; i <= 4; i++) {
+                    const seatNumber = `${row}-${i}`;
+                    const seatDiv = document.createElement('div');
+                    seatDiv.className = 'seat';
+                    seatDiv.textContent = seatNumber;
+                    seatDiv.setAttribute('data-seat', seatNumber);
+
+                    if (bookedSeats.includes(seatNumber)) {
+                        seatDiv.classList.add('booked');
+                    } else {
+                        seatDiv.addEventListener('click', () => toggleSeat(seatNumber));
+                    }
+
+                    rightPair.appendChild(seatDiv);
+                }
+                
+                rowDiv.appendChild(rightPair);
+                container.appendChild(rowDiv);
+            });
+        }
+
+        function toggleSeat(seatNumber) {
+            const seatElement = document.querySelector(`[data-seat="${seatNumber}"]`);
+
+            if (selectedSeats.includes(seatNumber)) {
+                selectedSeats = selectedSeats.filter(s => s !== seatNumber);
+                seatElement.classList.remove('selected');
+            } else {
+                selectedSeats.push(seatNumber);
+                seatElement.classList.add('selected');
+            }
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const seatCount = selectedSeats.length;
+            const totalPrice = seatCount * pricePerSeat;
+
+            document.getElementById('seatCount').textContent = seatCount;
+            document.getElementById('totalPrice').textContent = `৳${totalPrice}`;
+
+            const seatsDisplay = document.getElementById('selectedSeatsDisplay');
+            if (seatCount === 0) {
+                seatsDisplay.innerHTML = '<span style="color: #999;">No seats selected</span>';
+            } else {
+                seatsDisplay.innerHTML = selectedSeats
+                    .sort()
+                    .map(seat => `<span class="seat-badge">${seat}</span>`)
+                    .join('');
+            }
+
+            document.getElementById('selectedSeatsInput').value = selectedSeats.join(',');
+            document.getElementById('confirmBtn').disabled = seatCount === 0;
+        }
+
+        // Initialize
+        generateSeats();
+        updateSummary();
+
+        // Form validation
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            if (selectedSeats.length === 0) {
+                e.preventDefault();
+                alert('Please select at least one seat!');
+            }
+        });
+    </script>
+{% endblock %}

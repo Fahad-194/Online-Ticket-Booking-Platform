@@ -1,0 +1,595 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking History{% endblock %}
+
+{% block extra_css %}
+<style>
+    main {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: calc(100vh - 200px);
+        padding: 40px 20px;
+    }
+    
+    h1 {
+        text-align: center;
+        font-size: 36px;
+        color: #000000;
+        margin-bottom: 40px;
+        font-weight: 900;
+        text-shadow: none;
+    }
+    
+    .tabs-container {
+        max-width: 1200px;
+        margin: 0 auto 30px;
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+        background: rgba(212, 186, 233, 0.2);
+        color: rgb(34, 33, 33);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+    
+    .tab-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+    }
+    
+    .tab-btn.active {
+        background: white;
+        color: #667eea;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .booking-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 25px;
+        padding: 0 20px;
+    }
+    
+    .tab-content {
+        display: none;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+    
+    .booking-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        padding: 25px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .booking-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .booking-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+    
+    .transport-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .transport-icon {
+        font-size: 32px;
+    }
+    
+    .transport-type {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e293b;
+    }
+    
+    .booking-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+    }
+    
+    .info-label {
+        color: #64748b;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    
+    .info-value {
+        color: #1e293b;
+        font-weight: 600;
+        font-size: 14px;
+        text-align: right;
+    }
+    
+    .route-info {
+        background: #f8fafc;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .route-text {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e293b;
+        text-align: center;
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    
+    .status-reserved {
+        background: #fef3c7;
+        color: #f59e0b;
+    }
+    
+    .status-paid {
+        background: #d1fae5;
+        color: #10b981;
+    }
+    
+    .status-canceled {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+    
+    .status-booked {
+        background: #dbeafe;
+        color: #3b82f6;
+    }
+    
+    .booking-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    
+    .action-btn {
+        flex: 1;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+    
+    .pay-btn {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    
+    .pay-btn:hover {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+    
+    .cancel-btn {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+    
+    .cancel-btn:hover {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    }
+    
+    .disabled-btn {
+        background: #e5e7eb;
+        color: #9ca3af;
+        cursor: not-allowed;
+    }
+    
+    .pdf-btn {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+    
+    .pdf-btn:hover {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 20px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .empty-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+    }
+    
+    .empty-text {
+        font-size: 18px;
+        color: #64748b;
+        margin-bottom: 10px;
+    }
+    
+    .price-highlight {
+        font-size: 20px;
+        font-weight: 700;
+        color: #667eea;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <h1>📋 Your Booking History</h1>
+    
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="showTab('bus')">🚌 Bus</button>
+        <button class="tab-btn" onclick="showTab('train')">🚂 Train</button>
+        <button class="tab-btn" onclick="showTab('launch')">🚢 Launch</button>
+        <button class="tab-btn" onclick="showTab('air')">✈️ Air</button>
+    </div>
+    
+    <!-- Bus Bookings -->
+    <div id="bus-tab" class="tab-content active">
+        <div class="booking-container">
+            {% if all_bookings.bus %}
+                {% for booking in all_bookings.bus %}
+                <div class="booking-card">
+                    <div class="transport-header">
+                        <span class="transport-icon">{{ booking.icon }}</span>
+                        <span class="transport-type">{{ booking.transport_type }}</span>
+                    </div>
+                    
+                    <div class="route-info">
+                        <div class="route-text">{{ booking.route.origin }} → {{ booking.route.destination }}</div>
+                    </div>
+                    
+                    <div class="booking-info">
+                        <div class="info-row">
+                            <span class="info-label">Operator:</span>
+                            <span class="info-value">{{ booking.route.operator.name }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Bus Number:</span>
+                            <span class="info-value">{{ booking.route.bus_number }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Departure:</span>
+                            <span class="info-value">{{ booking.route.departure_time|date:"M d, Y - h:i A" }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Seats:</span>
+                            <span class="info-value">{{ booking.seat_numbers }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Status:</span>
+                            <span class="status-badge status-{{ booking.status }}">{{ booking.status }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Total Price:</span>
+                            <span class="price-highlight">৳{{ booking.total_price }}</span>
+                        </div>
+                    </div>
+                    
+                    {% if booking.seats_taken_by_others %}
+                    <div class="alert-warning" style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <p style="margin: 0; color: #92400e; font-weight: 600;">⚠️ Seats {{ booking.conflicting_seats }} are already booked by another user. Please book another seat. Thank you!</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="booking-actions">
+                        {% if booking.status == 'reserved' %}
+                            {% if booking.seats_taken_by_others %}
+                                <button class="action-btn disabled-btn" disabled style="background: #d1d5db; cursor: not-allowed;">💳 Pay Now (Seats Taken)</button>
+                                <a href="{% url 'cancel_ticket' booking.id %}" class="action-btn cancel-btn">❌ Cancel & Rebook</a>
+                            {% else %}
+                                <a href="{% url 'payment_page' booking.id %}" class="action-btn pay-btn">💳 Pay Now</a>
+                                <a href="{% url 'cancel_ticket' booking.id %}" class="action-btn cancel-btn">❌ Cancel</a>
+                            {% endif %}
+                        {% elif booking.status == 'paid' %}
+                            <button class="action-btn disabled-btn" disabled>✓ Paid</button>
+                            <a href="{% url 'download_bus_ticket_pdf' booking.id %}" class="action-btn pdf-btn">📄 Download PDF</a>
+                        {% elif booking.status == 'canceled' %}
+                            <button class="action-btn disabled-btn" disabled>✗ Canceled</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">🚌</div>
+                    <div class="empty-text">No bus bookings found</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Train Bookings -->
+    <div id="train-tab" class="tab-content">
+        <div class="booking-container">
+            {% if all_bookings.train %}
+                {% for booking in all_bookings.train %}
+                <div class="booking-card">
+                    <div class="transport-header">
+                        <span class="transport-icon">{{ booking.icon }}</span>
+                        <span class="transport-type">{{ booking.transport_type }}</span>
+                    </div>
+                    
+                    <div class="route-info">
+                        <div class="route-text">{{ booking.route.origin }} → {{ booking.route.destination }}</div>
+                    </div>
+                    
+                    <div class="booking-info">
+                        <div class="info-row">
+                            <span class="info-label">Departure:</span>
+                            <span class="info-value">{{ booking.route.departure_time|date:"M d, Y - h:i A" }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Class:</span>
+                            <span class="info-value">{{ booking.seat_class }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Seats:</span>
+                            <span class="info-value">{{ booking.seats_reserved }} ({{ booking.seat_numbers }})</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Status:</span>
+                            <span class="status-badge status-{{ booking.status }}">{{ booking.status }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Total Price:</span>
+                            <span class="price-highlight">৳{{ booking.total_price }}</span>
+                        </div>
+                    </div>
+                    
+                    {% if booking.seats_taken_by_others %}
+                    <div class="alert-warning" style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <p style="margin: 0; color: #92400e; font-weight: 600;">⚠️ Seats {{ booking.conflicting_seats }} are already booked by another user. Please book another seat. Thank you!</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="booking-actions">
+                        {% if booking.status == 'reserved' %}
+                            {% if booking.seats_taken_by_others %}
+                                <button class="action-btn disabled-btn" disabled style="background: #d1d5db; cursor: not-allowed;">💳 Pay Now (Seats Taken)</button>
+                                <a href="{% url 'cancel_train_ticket' booking.id %}" class="action-btn cancel-btn">❌ Cancel & Rebook</a>
+                            {% else %}
+                                <a href="{% url 'train_payment_page' booking.id %}" class="action-btn pay-btn">💳 Pay Now</a>
+                                <a href="{% url 'cancel_train_ticket' booking.id %}" class="action-btn cancel-btn">❌ Cancel</a>
+                            {% endif %}
+                        {% elif booking.status == 'paid' %}
+                            <button class="action-btn disabled-btn" disabled>✓ Paid</button>
+                            <a href="{% url 'download_train_ticket_pdf' booking.id %}" class="action-btn pdf-btn">📄 Download PDF</a>
+                        {% elif booking.status == 'canceled' %}
+                            <button class="action-btn disabled-btn" disabled>✗ Canceled</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">🚂</div>
+                    <div class="empty-text">No train bookings found</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Launch Bookings -->
+    <div id="launch-tab" class="tab-content">
+        <div class="booking-container">
+            {% if all_bookings.launch %}
+                {% for booking in all_bookings.launch %}
+                <div class="booking-card">
+                    <div class="transport-header">
+                        <span class="transport-icon">{{ booking.icon }}</span>
+                        <span class="transport-type">{{ booking.transport_type }}</span>
+                    </div>
+                    
+                    <div class="route-info">
+                        <div class="route-text">{{ booking.route.origin }} → {{ booking.route.destination }}</div>
+                    </div>
+                    
+                    <div class="booking-info">
+                        <div class="info-row">
+                            <span class="info-label">Departure:</span>
+                            <span class="info-value">{{ booking.route.departure_time|date:"M d, Y - h:i A" }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Class:</span>
+                            <span class="info-value">{{ booking.seat_class }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Seats:</span>
+                            <span class="info-value">{{ booking.seats_reserved }} ({{ booking.seat_numbers }})</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Status:</span>
+                            <span class="status-badge status-{{ booking.status }}">{{ booking.status }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Total Price:</span>
+                            <span class="price-highlight">৳{{ booking.total_price }}</span>
+                        </div>
+                    </div>
+                    
+                    {% if booking.seats_taken_by_others %}
+                    <div class="alert-warning" style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <p style="margin: 0; color: #92400e; font-weight: 600;">⚠️ Seats {{ booking.conflicting_seats }} are already booked by another user. Please book another seat. Thank you!</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="booking-actions">
+                        {% if booking.status == 'reserved' %}
+                            {% if booking.seats_taken_by_others %}
+                                <button class="action-btn disabled-btn" disabled style="background: #d1d5db; cursor: not-allowed;">💳 Pay Now (Seats Taken)</button>
+                                <a href="{% url 'cancel_launch_ticket' booking.id %}" class="action-btn cancel-btn" onclick="return confirm('Are you sure you want to cancel this booking?')">❌ Cancel & Rebook</a>
+                            {% else %}
+                                <a href="{% url 'launch_payment_page' booking.id %}" class="action-btn pay-btn">💳 Pay Now</a>
+                                <a href="{% url 'cancel_launch_ticket' booking.id %}" class="action-btn cancel-btn" onclick="return confirm('Are you sure you want to cancel this booking?')">❌ Cancel</a>
+                            {% endif %}
+                        {% elif booking.status == 'paid' %}
+                            <button class="action-btn disabled-btn" disabled>✓ Paid</button>
+                            <a href="{% url 'download_launch_ticket_pdf' booking.id %}" class="action-btn pdf-btn">📄 Download PDF</a>
+                        {% elif booking.status == 'canceled' %}
+                            <button class="action-btn disabled-btn" disabled>✗ Canceled</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">🚢</div>
+                    <div class="empty-text">No launch bookings found</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Air Bookings -->
+    <div id="air-tab" class="tab-content">
+        <div class="booking-container">
+            {% if all_bookings.air %}
+                {% for booking in all_bookings.air %}
+                <div class="booking-card">
+                    <div class="transport-header">
+                        <span class="transport-icon">{{ booking.icon }}</span>
+                        <span class="transport-type">{{ booking.transport_type }}</span>
+                    </div>
+                    
+                    <div class="route-info">
+                        <div class="route-text">{{ booking.route.origin }} → {{ booking.route.destination }}</div>
+                    </div>
+                    
+                    <div class="booking-info">
+                        <div class="info-row">
+                            <span class="info-label">Departure:</span>
+                            <span class="info-value">{{ booking.route.departure_time|date:"M d, Y - h:i A" }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Class:</span>
+                            <span class="info-value">{{ booking.seat_class }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Seats:</span>
+                            <span class="info-value">{{ booking.seats_reserved }} ({{ booking.seat_numbers }})</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Status:</span>
+                            <span class="status-badge status-{{ booking.status }}">{{ booking.status }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Total Price:</span>
+                            <span class="price-highlight">৳{{ booking.total_price }}</span>
+                        </div>
+                    </div>
+                    
+                    {% if booking.seats_taken_by_others %}
+                    <div class="alert-warning" style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <p style="margin: 0; color: #92400e; font-weight: 600;">⚠️ Seats {{ booking.conflicting_seats }} are already booked by another user. Please book another seat. Thank you!</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="booking-actions">
+                        {% if booking.status == 'reserved' %}
+                            {% if booking.seats_taken_by_others %}
+                                <button class="action-btn disabled-btn" disabled style="background: #d1d5db; cursor: not-allowed;">💳 Pay Now (Seats Taken)</button>
+                                <a href="{% url 'cancel_air_ticket' booking.id %}" class="action-btn cancel-btn">❌ Cancel & Rebook</a>
+                            {% else %}
+                                <a href="{% url 'air_payment_page' booking.id %}" class="action-btn pay-btn">💳 Pay Now</a>
+                                <a href="{% url 'cancel_air_ticket' booking.id %}" class="action-btn cancel-btn">❌ Cancel</a>
+                            {% endif %}
+                        {% elif booking.status == 'paid' %}
+                            <button class="action-btn disabled-btn" disabled>✓ Paid</button>
+                            <a href="{% url 'download_air_ticket_pdf' booking.id %}" class="action-btn pdf-btn">📄 Download PDF</a>
+                        {% elif booking.status == 'canceled' %}
+                            <button class="action-btn disabled-btn" disabled>✗ Canceled</button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">✈️</div>
+                    <div class="empty-text">No air bookings found</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+{% endblock %}

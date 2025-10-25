@@ -1,0 +1,223 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}Booking Help - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #fef3e7 0%, #fff7ed 100%);
+        min-height: 100vh;
+    }
+
+    .help-wrapper {
+        padding: 60px 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #c2410c;
+        margin: 0 0 10px 0;
+    }
+
+    .back-btn {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 12px 24px;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+    }
+
+    .back-btn:hover {
+        background: #e2e8f0;
+        transform: translateY(-2px);
+    }
+
+    .help-section {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #c2410c;
+        margin: 0 0 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .faq-item {
+        margin-bottom: 20px;
+        padding: 20px;
+        background: #fff7ed;
+        border-radius: 12px;
+        border-left: 5px solid #fb923c;
+    }
+
+    .faq-item h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #9a3412;
+        margin: 0 0 10px 0;
+    }
+
+    .faq-item p {
+        font-size: 15px;
+        color: #78350f;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .quick-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .quick-link-card {
+        background: #fef3e7;
+        padding: 20px;
+        border-radius: 12px;
+        border: 2px solid #fed7aa;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .quick-link-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(251, 146, 60, 0.2);
+    }
+
+    .quick-link-card h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #c2410c;
+        margin: 10px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="help-wrapper">
+    <div class="page-header">
+        <h1>🎫 Booking Help</h1>
+        <p>Everything you need to know about booking tickets</p>
+    </div>
+
+    <a href="{% url 'help_center' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Help Center
+    </a>
+
+    <div class="help-section">
+        <h2 class="section-title">📋 Booking Process</h2>
+        
+        <div class="faq-item">
+            <h4>How do I book a ticket?</h4>
+            <p>1. Select your service type (Bus/Train/Air/Launch)<br>
+            2. Enter departure and destination locations<br>
+            3. Choose your travel date and time<br>
+            4. Select the number of passengers<br>
+            5. Choose your preferred seats<br>
+            6. Review booking details and apply promo codes<br>
+            7. Complete payment to confirm booking</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>Can I book tickets for multiple passengers?</h4>
+            <p>Yes! You can book tickets for multiple passengers in a single transaction. Just specify the number of passengers and select seats for each person.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>How far in advance can I book?</h4>
+            <p>You can book tickets up to 90 days in advance for most services. Early booking often gives you better seat options and sometimes lower prices.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>What if my preferred seat is not available?</h4>
+            <p>If your preferred seat is already booked, you can choose from other available seats shown on the seat map. Seats are allocated on a first-come, first-served basis.</p>
+        </div>
+    </div>
+
+    <div class="help-section">
+        <h2 class="section-title">✏️ Modifying Bookings</h2>
+        
+        <div class="faq-item">
+            <h4>Can I change my booking after confirmation?</h4>
+            <p>Yes, you can modify your booking from the Booking History page. Changes are subject to availability and may incur additional charges depending on the service provider's policy.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>How do I cancel my booking?</h4>
+            <p>Go to Booking History, find your booking, and click the "Cancel" button. Cancellation policies vary by service type and timing. Refunds are processed according to the cancellation policy.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>What is the cancellation policy?</h4>
+            <p>• 24+ hours before departure: 80-90% refund<br>
+            • 12-24 hours before: 50-70% refund<br>
+            • 6-12 hours before: 25-40% refund<br>
+            • Less than 6 hours: No refund<br>
+            (Exact percentages vary by service provider)</p>
+        </div>
+    </div>
+
+    <div class="help-section">
+        <h2 class="section-title">🎟️ E-Tickets</h2>
+        
+        <div class="faq-item">
+            <h4>How do I get my ticket?</h4>
+            <p>After successful payment, your e-ticket will be sent to your registered email address. You can also download it from the Booking History page.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>Do I need to print my ticket?</h4>
+            <p>No, you can show the e-ticket on your mobile device at the boarding point. However, some passengers prefer to carry a printed copy as backup.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>What if I didn't receive my ticket email?</h4>
+            <p>Check your spam/junk folder first. If you still can't find it, log in to your account and download the ticket from Booking History. Contact support if the issue persists.</p>
+        </div>
+    </div>
+
+    <div class="help-section">
+        <h2 class="section-title">🔗 Quick Links</h2>
+        <div class="quick-links">
+            <a href="{% url 'booking_history' %}" class="quick-link-card">
+                <div style="font-size: 40px;">📅</div>
+                <h4>View Booking History</h4>
+            </a>
+            <a href="{% url 'offers' %}" class="quick-link-card">
+                <div style="font-size: 40px;">🎁</div>
+                <h4>Browse Offers</h4>
+            </a>
+            <a href="{% url 'contact_us' %}" class="quick-link-card">
+                <div style="font-size: 40px;">📞</div>
+                <h4>Contact Support</h4>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

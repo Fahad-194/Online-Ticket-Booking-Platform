@@ -1,0 +1,343 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Flights{% endblock %}
+
+{% block extra_css %}
+<style>
+    main {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: calc(100vh - 200px);
+        padding: 30px 20px;
+    }
+
+    .search-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .search-header {
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .search-header h1 {
+        color: #1f2937;
+        margin-bottom: 20px;
+        font-size: 32px;
+        text-align: center;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 15px;
+        align-items: end;
+    }
+
+    .form-group {
+        flex: 1;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1.5px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .search-btn {
+        padding: 14px 40px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .search-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .results-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .results-section h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: #1f2937;
+    }
+
+    .results-count {
+        color: #6b7280;
+        margin-bottom: 30px;
+        font-size: 16px;
+    }
+
+    .route-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border: 2px solid #e5e7eb;
+        transition: all 0.3s ease;
+    }
+
+    .route-card:hover {
+        border-color: #667eea;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        transform: translateY(-3px);
+    }
+
+    .route-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .route-title {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .route-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #4b5563;
+    }
+
+    .info-value {
+        color: #1f2937;
+    }
+
+    .class-selection {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .class-card {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 20px;
+        border-radius: 10px;
+        border: 2px solid #e5e7eb;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .class-card:hover {
+        border-color: #667eea;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+    }
+
+    .class-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 10px;
+    }
+
+    .class-details {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 8px;
+    }
+
+    .class-price {
+        font-size: 20px;
+        font-weight: bold;
+        color: #667eea;
+        margin: 10px 0;
+    }
+
+    .book-btn {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .book-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .no-results {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6b7280;
+    }
+
+    .no-results h3 {
+        font-size: 24px;
+        margin-bottom: 10px;
+        color: #374151;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 30px;
+        background: #6c757d;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .search-form {
+            flex-direction: column;
+        }
+        
+        .class-selection {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="search-container">
+    <div class="search-header">
+        <h1>🔍 Search Flights</h1>
+        <form method="GET" action="{% url 'search_air' %}" class="search-form">
+            <div class="form-group">
+                <label for="query">Destination</label>
+                <input type="text" id="query" name="query" value="{{ query }}" placeholder="Enter destination city" required>
+            </div>
+            <button type="submit" class="search-btn">Search Flights</button>
+        </form>
+    </div>
+
+    <div class="results-section">
+        {% if query %}
+            <h2>Search Results</h2>
+            <p class="results-count">
+                Found {{ routes|length }} flight(s) to "{{ query }}"
+            </p>
+        {% else %}
+            <h2>All Available Flights</h2>
+        {% endif %}
+
+        {% if routes %}
+            {% for route in routes %}
+            <div class="route-card">
+                <div class="route-header">
+                    <span class="route-title">{{ route.airline_name }}: {{ route.origin }} to {{ route.destination }}</span>
+                </div>
+                
+                <div class="route-info">
+                    <div class="info-item">
+                        <span class="info-label">Airline:</span>
+                        <span class="info-value">{{ route.airline_name }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Departure Time:</span>
+                        <span class="info-value">{{ route.departure_time|date:"M d, Y - h:i A" }}</span>
+                    </div>
+                </div>
+
+                <div class="class-selection">
+                    <!-- Economy Class -->
+                    <div class="class-card">
+                        <div class="class-name">🪑 Economy</div>
+                        <div class="class-details">Available: {{ route.economy_seats }} seats</div>
+                        <div class="class-price">৳{{ route.economy_price }}</div>
+                        <button class="book-btn" onclick="window.location.href='{% url 'book_air_ticket' route.id %}?seat_class=economy'">Book Now</button>
+                    </div>
+
+                    <!-- Premium Economy Class -->
+                    <div class="class-card">
+                        <div class="class-name">🛋️ Premium Economy</div>
+                        <div class="class-details">Available: {{ route.premium_economy_seats }} seats</div>
+                        <div class="class-price">৳{{ route.premium_economy_price }}</div>
+                        <button class="book-btn" onclick="window.location.href='{% url 'book_air_ticket' route.id %}?seat_class=premium_economy'">Book Now</button>
+                    </div>
+
+                    <!-- Business Class -->
+                    <div class="class-card">
+                        <div class="class-name">💼 Business</div>
+                        <div class="class-details">Available: {{ route.business_seats }} seats</div>
+                        <div class="class-price">৳{{ route.business_price }}</div>
+                        <button class="book-btn" onclick="window.location.href='{% url 'book_air_ticket' route.id %}?seat_class=business'">Book Now</button>
+                    </div>
+
+                    <!-- First Class -->
+                    <div class="class-card">
+                        <div class="class-name">👑 First Class</div>
+                        <div class="class-details">Available: {{ route.first_class_seats }} seats</div>
+                        <div class="class-price">৳{{ route.first_class_price }}</div>
+                        <button class="book-btn" onclick="window.location.href='{% url 'book_air_ticket' route.id %}?seat_class=first_class'">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-results">
+                <h3>✈️ No Flights Found</h3>
+                <p>We couldn't find any flights matching your search criteria.</p>
+                <p>Please try searching for a different destination.</p>
+                <a href="{% url 'Air_Home' %}" class="back-btn">← Back to All Flights</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

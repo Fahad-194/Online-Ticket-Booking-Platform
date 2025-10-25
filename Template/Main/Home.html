@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book It Now</title>
+    <style>
+         body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ccffcc, #ffffff);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #ffffff;
+            border-bottom: 2px solid #e0e0e0;
+            padding: 0 50px;
+            height: 85px;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .navbar .logo img {
+            width: 52px;
+            height: 47px;
+            transition: transform 0.3s ease;
+        }
+        .navbar .logo img:hover {
+            transform: scale(1.08);
+        }
+        .navbar .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            gap: 20px;
+        }
+        .navbar .nav-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            padding: 10px 22px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            gap: 10px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            line-height: normal;
+        }
+        .navbar .nav-links a i {
+            font-size: 18px;
+        }
+        .navbar .nav-links a:hover {
+            background-color: #e8f4f8;
+            color: #0f4c75;
+            transform: translateY(-2px);
+        }
+        .ls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .ls a {
+            padding: 11px 24px;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 15px;
+            line-height: 1;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .ls a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .ls .login {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+        }
+        .ls .login:hover {
+            background: linear-gradient(135deg, #138d75 0%, #17a589 100%);
+        }
+        .ls .signup {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+        .ls .signup:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 190px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            z-index: 1001;
+            top: calc(100% + 10px);
+            right: 0;
+            overflow: hidden;
+            border: 1px solid #e8e8e8;
+        }
+
+        .dropdown-content a {
+            color: #1a1a2e;
+            padding: 14px 20px;
+            text-decoration: none;
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            line-height: 1.4;
+            white-space: nowrap;
+        }
+
+        /* Login dropdown hover - Teal/Green */
+        .dropdown:first-child .dropdown-content a:hover {
+            background-color: rgba(26, 188, 156, 0.15);
+            border-left-color: #1abc9c;
+            padding-left: 24px;
+        }
+
+        /* Sign Up dropdown hover - Blue */
+        .dropdown:last-child .dropdown-content a:hover {
+            background-color: rgba(52, 152, 219, 0.15);
+            border-left-color: #3498db;
+            padding-left: 24px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .content {
+            position: relative;
+            text-align: center;
+            padding: 0;
+            height: calc(100vh - 85px);
+            margin-top: 85px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content::before {
+        {% load static %}
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("{% static 'bg.png' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.7;
+            z-index: -1;
+        }
+        
+        .content h1 {
+            position: relative;
+            z-index: 1;
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin: 15px 0;
+            padding: 0;
+            color: #1a1a2e;
+            text-shadow: 
+                2px 2px 4px rgba(255,255,255,0.8),
+                -1px -1px 2px rgba(255,255,255,0.6);
+            letter-spacing: 0.5px;
+        }
+        
+        .content h1 span:first-child {
+            color: #2c3e50;
+        }
+        
+        .content h1 span:last-child {
+            color: #1a1a2e;
+        }
+        
+        .content h2 {
+            position: relative;
+            z-index: 1;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 25px 0;
+            padding: 0;
+            color: #FF6B6B;
+            text-shadow: 
+                3px 3px 8px rgba(0,0,0,0.9),
+                -1px -1px 2px rgba(0,0,0,0.8),
+                0 0 15px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+        
+        .content h3 {
+            position: relative;
+            z-index: 1;
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin: 15px 0;
+            padding: 0;
+            color: #ffffff;
+            text-shadow: 
+                2px 2px 6px rgba(0,0,0,0.9),
+                -1px -1px 2px rgba(0,0,0,0.8),
+                0 0 12px rgba(0,0,0,0.5);
+        }
+
+        .steps-section {
+            margin-top: 0;
+        }
+
+
+        /* Steps Section */
+        .steps-section {
+            text-align: center;
+            padding: 25px 50px;
+            background-color: #f9f9f9;
+        }
+
+        .steps-section h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .steps-section .highlight {
+            color: #28a745; /* Green color */
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 15px;
+        }
+
+        .step {
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .step img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 8px;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #343a40;
+        }
+
+        .step p {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.section-title i {
+  font-size: 2.2rem;
+}
+
+.bus-section .section-title {
+  color: #e74c3c;
+}
+
+.bus-section .section-title i {
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.train-section .section-title {
+  color: #3498db;
+}
+
+.train-section .section-title i {
+  color: #3498db;
+  background: rgba(52, 152, 219, 0.1);
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.flight-section .section-title {
+  color: #9b59b6;
+}
+
+.flight-section .section-title i {
+  color: #9b59b6;
+  background: rgba(155, 89, 182, 0.1);
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.routes {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.route {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+  transition: all 0.3s ease;
+  border: 2px solid rgba(231, 76, 60, 0.2);
+}
+
+.route:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(231, 76, 60, 0.5);
+  border-color: #e74c3c;
+}
+
+.route img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.route:hover img {
+  transform: scale(1.1);
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.buy-ticket-btn {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 8px 12px 12px;
+  padding: 10px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  bottom: 45px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.buy-ticket-btn:hover {
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.buy-ticket-btn i {
+  margin-right: 6px;
+}
+
+
+        body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 5;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.destinations {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.destination {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
+  transition: all 0.3s ease;
+  border: 2px solid rgba(155, 89, 182, 0.2);
+}
+
+.flight-ticket-btn {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 8px 12px 12px;
+  padding: 10px;
+  background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  bottom: 45px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.flight-ticket-btn:hover {
+  background: linear-gradient(135deg, #8e44ad 0%, #7d3c98 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.flight-ticket-btn i {
+  margin-right: 6px;
+}
+
+.destination:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(155, 89, 182, 0.5);
+  border-color: #9b59b6;
+}
+
+.destination img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.destination:hover img {
+  transform: scale(1.1);
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+
+
+
+/* Footer */
+        .footer {
+            background-color: white; /* White background */
+            color: black; /* Black text */
+            padding: 40px 20px 30px;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 50px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .footer-section p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #000;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-section ul li a:hover {
+            color: #007bff;
+        }
+
+        .footer-logo {
+            width: 150px;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+        .social-icons {
+    display: flex;
+    justify-content: center; /* Align items horizontally */
+    align-items: center;    /* Align items vertically */
+    gap: 5px;              /* Add spacing between icons */
+    margin-top: 10px;
+}
+
+.social-icons a img {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease; /* Add hover animation */
+}
+
+.social-icons a img:hover {
+    transform: scale(1.4); /* Scale up the icons slightly on hover */
+}
+        .social-icons a {
+            color: #000;
+            margin-right: 10px;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: #007bff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.8rem;
+            border-top: 1px solid #ddd;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        /* Additional padding for sections due to fixed navbar */
+        .steps-section {
+            padding-top: 20px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 650px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            animation: slideDown 0.3s ease;
+            overflow: hidden;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: white;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 20px;
+            z-index: 2;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close:hover,
+        .close:focus {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .modal-content h2 {
+            color: white;
+            margin: 0;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-footer {
+            padding: 0;
+            background: #f8f9fa;
+        }
+
+        .modal-buy-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .modal-buy-btn:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: scale(1.02);
+        }
+
+        .modal-buy-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .modal-content .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .modal-content .detail-row:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .modal-content .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-content .detail-label {
+            font-weight: 600;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .modal-content .detail-label i {
+            font-size: 1.1rem;
+        }
+
+        .modal-content .detail-value {
+            color: #2c3e50;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .train-routes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .train-route {
+            position: relative;
+            width: 220px;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(52, 152, 219, 0.2);
+        }
+
+        .train-ticket-btn {
+            display: block;
+            width: calc(100% - 24px);
+            margin: 8px 12px 12px;
+            padding: 10px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            position: absolute;
+            bottom: 45px;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .train-ticket-btn:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .train-ticket-btn i {
+            margin-right: 6px;
+        }
+
+        .train-route:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.5);
+            border-color: #3498db;
+        }
+
+        .train-route img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .train-route:hover img {
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+    {% load static %}
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">
+            <a href="{% url 'Home' %}"><img src="{% static 'mainlogo.png' %}" alt="Book It Now Logo"></a>
+        </div>
+       <div class="nav-links">
+           <a href="{% url 'Log_In' %}?next={% url 'Air_Home' %}"><i class="fas fa-plane"></i> Air</a>
+        <a href="{% url 'Log_In' %}?next={% url 'Bus_Home' %}"><i class="fas fa-bus"></i> Bus</a>
+        <a href="{% url 'Log_In' %}?next={% url 'Train_Home' %}"><i class="fas fa-train"></i> Train</a>
+        <a href="{% url 'Log_In' %}?next={% url 'Launch_Home' %}"><i class="fas fa-ship"></i> Launch</a>
+       </div>
+
+
+        <div class="ls">
+            <div class="dropdown">
+                <a href="#" class="login"><b>Log In</b></a>
+                <div class="dropdown-content">
+                    <a href="{% url 'Log_In' %}">User Log In</a>
+                    <a href="{% url 'employee_login' %}">Employee Log In</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <a href="#" class="signup"><b>Sign Up</b></a>
+                <div class="dropdown-content">
+                    <a href="{% url 'Sign_Up' %}">User Sign Up</a>
+                    <a href="{% url 'employee_signup' %}">Employee Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <h1><span>The Biggest Online Ticket Booking Platform</span> <span>"Book_It_Now"</span></h1>
+        <h2>WELCOME</h2>
+        <h3>Your safety and comfort are our top priority</h3>
+    </div>
+
+    <!-- Steps Section -->
+    <section class="steps-section">
+        <h2>Buy tickets in <span class="highlight">3 easy steps</span></h2>
+        <div class="steps-container">
+            <div class="step">
+                <img src="{% static 'img_7.png' %}" alt="Search Icon">
+                <h3>Search</h3>
+                <p>Choose your origin, destination, journey dates, and search for buses</p>
+            </div>
+            <div class="step">
+                <img src="{% static 'img_12.png' %}" alt="Select Icon">
+                <h3>Select</h3>
+                <p>Select your desired trip and choose your seats</p>
+            </div>
+            <div class="step">
+                <img src="{% static 'img_10.png' %}" alt="Pay Icon">
+                <h3>Pay</h3>
+                <p>Pay by bank cards or mobile banking</p>
+            </div>
+        </div>
+    </section>
+
+<div class="container bus-section" style="background: linear-gradient(135deg, #ffebee 0%, #fff5f5 100%); padding: 40px 20px; border-radius: 15px; margin-bottom: 30px;">
+    <h1 class="section-title"><i class="fas fa-bus"></i> Frequently Traveled Bus Routes</h1>
+    <div class="routes">
+      <div class="route" onclick="showBusDetails('Dhaka to Cox\'s Bazar', '350 km', '7-8 hours', '৳800 - ৳1500', 'Multiple daily departures', '{% url 'Log_In' %}?next={% url 'Bus_Home' %}')">
+        <img src="{% static 'img_13.png' %}" alt="Dhaka to Cox's Bazar">
+        <div class="caption">Dhaka to Cox's Bazar</div>
+      </div>
+      <div class="route" onclick="showBusDetails('Dhaka to Rangamati', '280 km', '6-7 hours', '৳600 - ৳1200', 'Daily departures available', '{% url 'Log_In' %}?next={% url 'Bus_Home' %}')">
+        <img src="{% static 'img_14.png' %}" alt="Dhaka to Rangamati">
+        <div class="caption">Dhaka to Rangamati</div>
+      </div>
+      <div class="route" onclick="showBusDetails('Dhaka to Sylhet', '245 km', '5-6 hours', '৳500 - ৳1000', 'Frequent daily services', '{% url 'Log_In' %}?next={% url 'Bus_Home' %}')">
+        <img src="{% static 'img_15.png' %}" alt="Dhaka to Sylhet">
+        <div class="caption">Dhaka to Sylhet</div>
+      </div>
+      <div class="route" onclick="showBusDetails('Dhaka to Chittagong', '264 km', '5-6 hours', '৳550 - ৳1100', 'Every hour departures', '{% url 'Log_In' %}?next={% url 'Bus_Home' %}')">
+        <img src="{% static 'img_18.png' %}" alt="Dhaka to Chittagong">
+        <div class="caption">Dhaka to Chittagong</div>
+      </div>
+      <div class="route" onclick="showBusDetails('Dhaka to Rajshahi', '256 km', '5-6 hours', '৳500 - ৳950', 'Multiple daily services', '{% url 'Log_In' %}?next={% url 'Bus_Home' %}')">
+        <img src="{% static 'img_20.png' %}" alt="Dhaka to Rajshahi">
+        <div class="caption">Dhaka to Rajshahi</div>
+      </div>
+    </div>
+  </div>
+
+
+<div class="container train-section" style="background: linear-gradient(135deg, #e3f2fd 0%, #f5f9ff 100%); padding: 40px 20px; border-radius: 15px; margin-bottom: 30px;">
+    <h1 class="section-title"><i class="fas fa-train"></i> Trending Train Routes</h1>
+    <div class="train-routes">
+      <div class="train-route" onclick="showTrainDetails('Dhaka to Chittagong', '320 km', '5-6 hours', '৳400 - ৳1200', '8 trains daily', '{% url 'Log_In' %}?next={% url 'Train_Home' %}')">
+        <img src="{% static 'img_16.png' %}" alt="Dhaka to Chittagong">
+        <div class="caption">Dhaka to Chittagong</div>
+      </div>
+      <div class="train-route" onclick="showTrainDetails('Dhaka to Sylhet', '245 km', '6-7 hours', '৳350 - ৳1000', '6 trains daily', '{% url 'Log_In' %}?next={% url 'Train_Home' %}')">
+        <img src="{% static 'img_17.png' %}" alt="Dhaka to Sylhet">
+        <div class="caption">Dhaka to Sylhet</div>
+      </div>
+      <div class="train-route" onclick="showTrainDetails('Dhaka to Rajshahi', '256 km', '5-6 hours', '৳300 - ৳900', '5 trains daily', '{% url 'Log_In' %}?next={% url 'Train_Home' %}')">
+        <img src="{% static 'img_19.png' %}" alt="Dhaka to Rajshahi">
+        <div class="caption">Dhaka to Rajshahi</div>
+      </div>
+      <div class="train-route" onclick="showTrainDetails('Dhaka to Khulna', '327 km', '7-8 hours', '৳400 - ৳1100', '4 trains daily', '{% url 'Log_In' %}?next={% url 'Train_Home' %}')">
+        <img src="{% static 'img_20.png' %}" alt="Dhaka to Khulna">
+        <div class="caption">Dhaka to Khulna</div>
+      </div>
+      <div class="train-route" onclick="showTrainDetails('Dhaka to Cox\'s Bazar', '350 km', '8-9 hours', '৳450 - ৳1300', '2 trains daily', '{% url 'Log_In' %}?next={% url 'Train_Home' %}')">
+        <img src="{% static 'img_18.png' %}" alt="Dhaka to Cox's Bazar">
+        <div class="caption">Dhaka to Cox's Bazar</div>
+      </div>
+    </div>
+  </div>
+
+<section style="margin-bottom: 0px;margin-top: 0px;" >
+         <div class="container flight-section" style="background: linear-gradient(135deg, #f3e5f5 0%, #faf5fb 100%); padding: 40px 20px; border-radius: 15px; margin-bottom: 30px;">
+    <h1 class="section-title"><i class="fas fa-plane"></i> Trending Flight Destinations</h1>
+    <div class="destinations">
+      <div class="destination" onclick="showFlightDetails('Cox\'s Bazar', '45 min', '৳3500 - ৳6000', 'Daily flights available', '{% url 'Log_In' %}?next={% url 'Air_Home' %}')">
+        <img src="{% static 'img_13.png' %}" alt="Cox's Bazar">
+        <div class="caption">Cox's Bazar</div>
+      </div>
+         <div class="destination" onclick="showFlightDetails('Chittagong', '40 min', '৳3000 - ৳5500', 'Multiple daily flights', '{% url 'Log_In' %}?next={% url 'Air_Home' %}')">
+        <img src="{% static 'img_14.png' %}" alt="Chittagong">
+        <div class="caption">Chittagong</div>
+      </div>
+        <div class="destination" onclick="showFlightDetails('Sylhet', '50 min', '৳3200 - ৳5800', 'Daily flights available', '{% url 'Log_In' %}?next={% url 'Air_Home' %}')">
+        <img src="{% static 'img_15.png' %}" alt="Sylhet">
+        <div class="caption">Sylhet</div>
+      </div>
+        <div class="destination" onclick="showFlightDetails('Barisal', '35 min', '৳2800 - ৳5000', 'Regular flights', '{% url 'Log_In' %}?next={% url 'Air_Home' %}')">
+        <img src="{% static 'img_14.png' %}" alt="Barisal">
+        <div class="caption">Barisal</div>
+      </div>
+      <div class="destination" onclick="showFlightDetails('Jessore', '45 min', '৳3000 - ৳5200', 'Daily flights', '{% url 'Log_In' %}?next={% url 'Air_Home' %}')">
+        <img src="{% static 'img_15.png' %}" alt="Jessore">
+        <div class="caption">Jessore</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Footer -->
+
+  <footer class="footer">
+      <div class="p-3 mb-2 bg-secondary text-white">
+    <div class="footer-content">
+      <div class="footer-section logo-section">
+        <img src="{% static 'mainlogo.png' %}" alt="Book_It_Now logo" class="footer-logo">
+        <p>
+          Book_It_Now.com is a premium online booking portal which allows you to purchase tickets for various bus, launch, airline, & hotel room booking services both internationally & locally across the country.
+        </p>
+      </div>
+      <div class="footer-section company-info">
+        <h3>Company Info</h3>
+        <ul>
+          <li><a href="{% url 'terms' %}">Terms and Conditions</a></li>
+          <li><a href="{% url 'faq' %}">FAQ</a></li>
+          <li><a href="{% url 'privacy_notice' %}">Privacy Notice</a></li>
+          <li><a href="{% url 'cancellation_policy' %}">Cancellation Policy</a></li>
+          <li><a href="{% url 'how_to_buy_ticket' %}">How To Buy Ticket</a></li>
+        </ul>
+      </div>
+      <div class="footer-section about">
+        <h3>About Book_It_Now</h3>
+        <ul>
+          <li><a href="{% url 'about_us' %}">About Us</a></li>
+          <li><a href="{% url 'contact_us' %}">Contact Us</a></li>
+        </ul>
+        <div class="social-icons">
+    <a href="https://www.facebook.com">
+        <img src="{% static 'img_21.png' %}" alt="G-mail" width="30" height="30">
+    </a>
+    <a href="https://www.gmail.com">
+        <img src="{% static 'img_23.png' %}" alt="G-mail" width="30" height="30">
+    </a>
+    <a href="https://www.instagram.com">
+        <img src="{% static 'img_24.png' %}" alt="Instagram" width="30" height="30">
+    </a>
+           <a href="https://www.twitter.com">
+        <img src="{% static 'img_25.png' %}" alt="Twitter" width="30" height="30">
+    </a>
+
+</div>
+
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Book_It_Now. All rights reserved. Version 2.0.1</p>
+    </div>
+          </div>
+  </footer>
+
+  <!-- Modal for Route Details -->
+  <div id="routeModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <span class="close" onclick="closeModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="modalDetails"></div>
+      </div>
+      <div class="modal-footer">
+        <a href="#" id="buyTicketBtn" class="modal-buy-btn"><i class="fas fa-ticket-alt"></i> Buy Ticket</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showBusDetails(route, distance, duration, price, schedule, url) {
+      document.getElementById('modalTitle').innerHTML = '<i class="fas fa-bus"></i> ' + route;
+      document.getElementById('modalDetails').innerHTML = `
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-road"></i> Distance:</span>
+          <span class="detail-value">${distance}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-clock"></i> Duration:</span>
+          <span class="detail-value">${duration}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-money-bill-wave"></i> Price Range:</span>
+          <span class="detail-value">${price}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-calendar-alt"></i> Schedule:</span>
+          <span class="detail-value">${schedule}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-star"></i> Facilities:</span>
+          <span class="detail-value">AC/Non-AC, WiFi, Charging ports</span>
+        </div>
+      `;
+      document.getElementById('buyTicketBtn').href = url;
+      document.getElementById('routeModal').style.display = 'block';
+    }
+
+    function showTrainDetails(route, distance, duration, price, schedule, url) {
+      document.getElementById('modalTitle').innerHTML = '<i class="fas fa-train"></i> ' + route;
+      document.getElementById('modalDetails').innerHTML = `
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-route"></i> Distance:</span>
+          <span class="detail-value">${distance}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-clock"></i> Duration:</span>
+          <span class="detail-value">${duration}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-money-bill-wave"></i> Price Range:</span>
+          <span class="detail-value">${price}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-calendar-check"></i> Daily Trains:</span>
+          <span class="detail-value">${schedule}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-chair"></i> Classes:</span>
+          <span class="detail-value">AC Chair, AC Berth, Shovan, Snigdha</span>
+        </div>
+      `;
+      document.getElementById('buyTicketBtn').href = url;
+      document.getElementById('routeModal').style.display = 'block';
+    }
+
+    function showFlightDetails(destination, duration, price, schedule, url) {
+      document.getElementById('modalTitle').innerHTML = '<i class="fas fa-plane"></i> Dhaka to ' + destination;
+      document.getElementById('modalDetails').innerHTML = `
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-clock"></i> Flight Duration:</span>
+          <span class="detail-value">${duration}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-money-bill-wave"></i> Price Range:</span>
+          <span class="detail-value">${price}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-calendar-alt"></i> Availability:</span>
+          <span class="detail-value">${schedule}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-plane-departure"></i> Airlines:</span>
+          <span class="detail-value">Biman Bangladesh, US-Bangla, Novoair</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-suitcase"></i> Baggage:</span>
+          <span class="detail-value">20kg check-in + 7kg cabin</span>
+        </div>
+      `;
+      document.getElementById('buyTicketBtn').href = url;
+      document.getElementById('routeModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('routeModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+      const modal = document.getElementById('routeModal');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+

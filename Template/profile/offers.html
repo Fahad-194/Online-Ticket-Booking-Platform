@@ -1,0 +1,308 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}Offers & Discounts - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #fef3e7 0%, #fce4ec 100%);
+        min-height: 100vh;
+    }
+
+    .offers-wrapper {
+        padding: 60px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #be123c;
+        margin: 0 0 10px 0;
+    }
+
+    .page-header p {
+        font-size: 16px;
+        color: #881337;
+    }
+
+    .back-btn {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 12px 24px;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+    }
+
+    .back-btn:hover {
+        background: #e2e8f0;
+        transform: translateY(-2px);
+    }
+
+    .offers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 25px;
+    }
+
+    .offer-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .offer-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .offer-ribbon {
+        position: absolute;
+        top: 20px;
+        right: -35px;
+        background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+        color: white;
+        padding: 8px 40px;
+        font-size: 14px;
+        font-weight: 700;
+        transform: rotate(45deg);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+    }
+
+    .offer-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        background: linear-gradient(135deg, #fce4ec 0%, #fef3e7 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+    }
+
+    .offer-content {
+        padding: 25px;
+    }
+
+    .offer-type {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .type-discount {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .type-cashback {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .type-special {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .offer-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 12px 0;
+        line-height: 1.3;
+    }
+
+    .offer-description {
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0 0 20px 0;
+    }
+
+    .offer-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 2px solid #f1f5f9;
+    }
+
+    .promo-code {
+        background: #f8fafc;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 2px dashed #cbd5e1;
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        color: #be123c;
+        font-size: 16px;
+    }
+
+    .offer-validity {
+        font-size: 13px;
+        color: #94a3b8;
+        text-align: right;
+    }
+
+    .discount-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        color: white;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-size: 24px;
+        font-weight: 800;
+        box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+        z-index: 1;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 20px;
+        grid-column: 1 / -1;
+    }
+
+    .empty-state-icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+        font-size: 24px;
+        color: #be123c;
+        margin: 0 0 10px 0;
+    }
+
+    .empty-state p {
+        color: #881337;
+        font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+        .offers-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .offer-details {
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="offers-wrapper">
+    <div class="page-header">
+        <h1>🎁 Offers & Discounts</h1>
+        <p>Grab the best deals and save on your next journey!</p>
+    </div>
+
+    <a href="{% url 'Profile_Management' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Profile
+    </a>
+
+    <div class="offers-grid">
+        {% if offers %}
+            {% for offer in offers %}
+            <div class="offer-card">
+                {% if offer.discount_percentage %}
+                <div class="discount-badge">{{ offer.discount_percentage }}% OFF</div>
+                {% endif %}
+                <div class="offer-ribbon">{{ offer.get_offer_type_display }}</div>
+                
+                <div class="offer-image">
+                    {% if offer.image %}
+                        <img src="{{ offer.image.url }}" alt="{{ offer.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                        🎉
+                    {% endif %}
+                </div>
+
+                <div class="offer-content">
+                    <span class="offer-type type-{{ offer.offer_type }}">
+                        {{ offer.get_offer_type_display }}
+                    </span>
+                    <h3 class="offer-title">{{ offer.title }}</h3>
+                    <p class="offer-description">{{ offer.description }}</p>
+
+                    <div class="offer-details">
+                        <div>
+                            <div style="font-size: 12px; color: #94a3b8; margin-bottom: 5px;">Promo Code</div>
+                            <div class="promo-code" onclick="copyPromoCode('{{ offer.promo_code }}', this)" style="cursor: pointer;" title="Click to copy">
+                                {{ offer.promo_code }}
+                            </div>
+                        </div>
+                        <div class="offer-validity">
+                            <div><i class="fas fa-calendar"></i> Valid until</div>
+                            <div style="font-weight: 600; color: #64748b;">{{ offer.valid_until|date:"M d, Y" }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">🎈</div>
+                <h3>No Active Offers</h3>
+                <p>Check back soon for exciting deals and discounts!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function copyPromoCode(code, element) {
+        // Create temporary input to copy text
+        const tempInput = document.createElement('input');
+        tempInput.value = code;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        
+        // Show feedback
+        const originalText = element.textContent;
+        element.textContent = '✓ Copied!';
+        element.style.background = '#dcfce7';
+        element.style.color = '#166534';
+        
+        setTimeout(() => {
+            element.textContent = originalText;
+            element.style.background = '#f8fafc';
+            element.style.color = '#be123c';
+        }, 2000);
+        
+        // Show notification
+        alert('Promo code "' + code + '" copied to clipboard!\n\nYou can now paste it during checkout to get your discount.');
+    }
+</script>
+{% endblock %}

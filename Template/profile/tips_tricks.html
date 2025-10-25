@@ -1,0 +1,284 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}Tips & Tricks - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        min-height: 100vh;
+    }
+
+    .tips-wrapper {
+        padding: 60px 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #92400e;
+        margin: 0 0 10px 0;
+    }
+
+    .page-header p {
+        font-size: 18px;
+        color: #b45309;
+    }
+
+    .back-btn {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 12px 24px;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+    }
+
+    .back-btn:hover {
+        background: #e2e8f0;
+        transform: translateY(-2px);
+    }
+
+    .tips-section {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #92400e;
+        margin: 0 0 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .tips-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .tip-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #f3f4f6;
+        display: flex;
+        gap: 15px;
+    }
+
+    .tip-item:last-child {
+        border-bottom: none;
+    }
+
+    .tip-icon {
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    .tip-content h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1f2937;
+        margin: 0 0 5px 0;
+    }
+
+    .tip-content p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .pro-tip-box {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        border-radius: 16px;
+        padding: 25px;
+        color: white;
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .pro-tip-box h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+    }
+
+    .pro-tip-box p {
+        font-size: 16px;
+        margin: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tips-wrapper">
+    <div class="page-header">
+        <h1>🌟 Tips & Tricks</h1>
+        <p>Discover features and get the most out of our platform</p>
+    </div>
+
+    <a href="{% url 'help_center' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Help Center
+    </a>
+
+    <div class="tips-section">
+        <h2 class="section-title">🎫 Booking Tips</h2>
+        <ul class="tips-list">
+            <li class="tip-item">
+                <div class="tip-icon">⏰</div>
+                <div class="tip-content">
+                    <h4>Book Early for Better Prices</h4>
+                    <p>Tickets are usually cheaper when booked in advance. Try to book at least 2-3 days before your travel date.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">📅</div>
+                <div class="tip-content">
+                    <h4>Travel During Off-Peak Hours</h4>
+                    <p>Avoid rush hours and weekends for better availability and sometimes lower prices.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">🎁</div>
+                <div class="tip-content">
+                    <h4>Check Offers Regularly</h4>
+                    <p>Visit the Offers page frequently to catch special discounts and promotional deals.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">💺</div>
+                <div class="tip-content">
+                    <h4>Choose Your Seats Wisely</h4>
+                    <p>Select seats near exits for quick boarding/deboarding, or window seats for a better view.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tips-section">
+        <h2 class="section-title">💰 Money-Saving Tips</h2>
+        <ul class="tips-list">
+            <li class="tip-item">
+                <div class="tip-icon">🔔</div>
+                <div class="tip-content">
+                    <h4>Enable Notifications</h4>
+                    <p>Get alerts about price drops and special offers directly to your email.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">🏷️</div>
+                <div class="tip-content">
+                    <h4>Use Promo Codes</h4>
+                    <p>Always check for available promo codes before completing your payment.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">🔄</div>
+                <div class="tip-content">
+                    <h4>Compare Services</h4>
+                    <p>Check prices across Bus, Train, Air, and Launch to find the best deal for your route.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">👥</div>
+                <div class="tip-content">
+                    <h4>Group Bookings</h4>
+                    <p>Traveling with family or friends? Group bookings may offer better rates.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tips-section">
+        <h2 class="section-title">⚡ Platform Features</h2>
+        <ul class="tips-list">
+            <li class="tip-item">
+                <div class="tip-icon">💾</div>
+                <div class="tip-content">
+                    <h4>Save Your E-Tickets</h4>
+                    <p>Download and save your e-tickets to your device for offline access.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">✍️</div>
+                <div class="tip-content">
+                    <h4>Share Your Experiences</h4>
+                    <p>Use the User Forum to share travel tips and read others' experiences.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">📊</div>
+                <div class="tip-content">
+                    <h4>Track Your Bookings</h4>
+                    <p>Use Booking History to keep track of all your past and upcoming trips.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">🌍</div>
+                <div class="tip-content">
+                    <h4>Set Your Region</h4>
+                    <p>Update your language and region settings for a personalized experience.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tips-section">
+        <h2 class="section-title">🚀 Quick Hacks</h2>
+        <ul class="tips-list">
+            <li class="tip-item">
+                <div class="tip-icon">🔍</div>
+                <div class="tip-content">
+                    <h4>Use Filters</h4>
+                    <p>When searching for routes, use filters to quickly find your preferred departure time and seat class.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">💳</div>
+                <div class="tip-content">
+                    <h4>Save Payment Methods</h4>
+                    <p>Save your preferred payment method for faster checkout next time.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">📧</div>
+                <div class="tip-content">
+                    <h4>Check Your Email</h4>
+                    <p>Always check your email for booking confirmations and important updates.</p>
+                </div>
+            </li>
+            <li class="tip-item">
+                <div class="tip-icon">🔐</div>
+                <div class="tip-content">
+                    <h4>Keep Your Account Secure</h4>
+                    <p>Use a strong password and enable two-factor authentication if available.</p>
+                </div>
+            </li>
+        </ul>
+
+        <div class="pro-tip-box">
+            <h3>💡 Pro Tip of the Day</h3>
+            <p>Book round-trip tickets together to save time and sometimes get better deals!</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

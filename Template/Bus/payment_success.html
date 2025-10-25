@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Successful{% endblock %}
+
+{% block extra_css %}
+<style>
+        main {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: calc(100vh - 200px);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content-wrapper {
+            width: 100%;
+            max-width: 750px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 30px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container::before {
+            content: '✓';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            font-size: 200px;
+            color: rgba(16, 185, 129, 0.08);
+            font-weight: bold;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: white;
+            stroke-width: 3;
+            fill: none;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .ticket-details {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 4px solid #10b981;
+        }
+
+        .ticket-details h3 {
+            color: #1e293b;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .info-value {
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: right;
+        }
+
+        .amount-paid {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .back-link:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .back-link.secondary {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            box-shadow: 0 4px 12px rgba(100, 116, 139, 0.3);
+        }
+
+        .back-link.secondary:hover {
+            background: linear-gradient(135deg, #475569 0%, #334155 100%);
+            box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4);
+        }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="content-wrapper">
+<div class="container">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        
+        <h2>Payment Successful!</h2>
+        <p class="success-message">Thank you, {{ user_name }}! Your payment has been processed successfully.</p>
+        
+        <div class="amount-paid">
+            💳 Amount Paid: ৳{{ amount }}
+        </div>
+        
+        <div class="ticket-details">
+            <h3>🎫 Ticket Details</h3>
+            <div class="info-row">
+                <span class="info-label">Route:</span>
+                <span class="info-value">{% if booking.route %}{{ booking.route.origin }} → {{ booking.route.destination }}{% else %}N/A{% endif %}</span>
+            </div>
+            {% if booking_type == 'bus' %}
+            <div class="info-row">
+                <span class="info-label">Bus Operator:</span>
+                <span class="info-value">{% if booking.route.operator %}{{ booking.route.operator.name }}{% else %}N/A{% endif %}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Bus Number:</span>
+                <span class="info-value">{% if booking.route %}{{ booking.route.bus_number }}{% else %}N/A{% endif %}</span>
+            </div>
+            {% elif booking_type == 'train' %}
+            <div class="info-row">
+                <span class="info-label">Train Number:</span>
+                <span class="info-value">TRAIN-{{ booking.route.id|stringformat:"04d" }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Class:</span>
+                <span class="info-value">{{ booking.seat_class|title }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Boggie:</span>
+                <span class="info-value">{{ booking.boggie }}</span>
+            </div>
+            {% elif booking_type == 'air' %}
+            <div class="info-row">
+                <span class="info-label">Airline:</span>
+                <span class="info-value">{{ booking.route.airline_name }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Class:</span>
+                <span class="info-value">
+                    {% if booking.seat_class == 'economy' %}🪑 Economy
+                    {% elif booking.seat_class == 'premium_economy' %}🛋️ Premium Economy
+                    {% elif booking.seat_class == 'business' %}💼 Business
+                    {% else %}👑 First Class{% endif %}
+                </span>
+            </div>
+            {% elif booking_type == 'launch' %}
+            <div class="info-row">
+                <span class="info-label">Launch:</span>
+                <span class="info-value">{{ booking.route.launch_name }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Class:</span>
+                <span class="info-value">
+                    {% if booking.seat_class == 'single_cabin' %}🛏️ Single Cabin (3rd Floor)
+                    {% elif booking.seat_class == 'double_cabin' %}🛏️🛏️ Double Cabin (3rd Floor)
+                    {% elif booking.seat_class == 'ac_chair' %}❄️ AC Chair (2nd Floor)
+                    {% else %}🪑 Normal Chair (1st Floor){% endif %}
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Number of Seats:</span>
+                <span class="info-value">{{ booking.seats_reserved }}</span>
+            </div>
+            {% endif %}
+            <div class="info-row">
+                <span class="info-label">Departure:</span>
+                <span class="info-value">{% if booking.route %}{{ booking.route.departure_time|date:"M d, Y - h:i A" }}{% else %}N/A{% endif %}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Seats:</span>
+                <span class="info-value">{% if booking.seat_numbers %}{{ booking.seat_numbers }}{% else %}N/A{% endif %}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Status:</span>
+                <span class="info-value" style="color: #10b981;">✓ Paid</span>
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <a href="{% url 'booking_history' %}" class="back-link">
+                📋 View Booking History
+            </a>
+            <a href="{% url 'Main' %}" class="back-link secondary">
+                🏠 Go to Home
+            </a>
+        </div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% block title %}Profile Management - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e8f4f8 0%, #f0f4ff 50%, #fef5e7 100%);
+        min-height: 100vh;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        text-align: center;
+        padding: 60px 20px 40px;
+        background: linear-gradient(135deg, #6ba3d4 0%, #7eb8dd 100%);
+        color: white;
+        margin-bottom: 40px;
+        border-radius: 0 0 30px 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-section h1 {
+        font-size: 42px;
+        font-weight: 700;
+        margin: 0 0 15px 0;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        animation: fadeInDown 0.8s ease;
+    }
+
+    .hero-section p {
+        font-size: 18px;
+        margin: 0;
+        opacity: 0.95;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .container {
+        max-width: 1300px;
+        margin: 0 auto 40px;
+        padding: 0 20px;
+    }
+
+    .cards-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        padding: 20px 0;
+    }
+
+    .card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        padding: 35px 25px;
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        text-decoration: none;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #6ba3d4, #7eb8dd);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+    }
+
+    .card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(107, 163, 212, 0.25);
+        border-color: #6ba3d4;
+    }
+
+    .card-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+        display: block;
+        transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-icon {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    .card h3 {
+        margin: 0 0 12px 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #2c5f7c;
+        transition: color 0.3s ease;
+    }
+
+    .card p {
+        margin: 0;
+        font-size: 14px;
+        color: #64748b;
+        line-height: 1.6;
+    }
+
+    .card:hover h3 {
+        color: #6ba3d4;
+    }
+
+    /* Specific icons and colors for each card */
+    .card:nth-child(1) .card-icon { content: '👤'; }
+    .card:nth-child(2) .card-icon { content: '🔔'; }
+    .card:nth-child(3) .card-icon { content: '🌍'; }
+    .card:nth-child(4) .card-icon { content: '📅'; }
+    .card:nth-child(5) .card-icon { content: '⚠️'; }
+    .card:nth-child(6) .card-icon { content: '🎁'; }
+    .card:nth-child(7) .card-icon { content: '⚙️'; }
+    .card:nth-child(8) .card-icon { content: '❓'; }
+    .card:nth-child(9) .card-icon { content: '🗑️'; }
+
+    .share-experience {
+        display: flex;
+        justify-content: center;
+        margin: 50px 0;
+    }
+
+    .share-btn {
+        background: linear-gradient(135deg, #6ba3d4 0%, #7eb8dd 100%);
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 18px 45px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(107, 163, 212, 0.3);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .share-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(107, 163, 212, 0.4);
+        background: linear-gradient(135deg, #5a92c3 0%, #6da7cc 100%);
+    }
+
+    .share-btn:active {
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 32px;
+        }
+
+        .cards-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <h1>👋 Welcome, {{ request.user }}!</h1>
+        <p>Manage your account, explore features, and make the most of your travel experience</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="cards-row">
+            <a href="{% url 'user_profile' %}" class="card">
+                <span class="card-icon">👤</span>
+                <h3>{{request.user}}'s Profile</h3>
+                <p>Update personal details and preferences</p>
+            </a>
+            
+            <a href="{% url 'notifications' %}" class="card">
+                <span class="card-icon">🔔</span>
+                <h3>Notifications</h3>
+                <p>Manage notifications and alerts</p>
+            </a>
+            
+            <a href="{% url 'language_region' %}" class="card">
+                <span class="card-icon">🌍</span>
+                <h3>Language & Region</h3>
+                <p>Set preferred language and region</p>
+            </a>
+            
+            <a href="{% url 'booking_history' %}" class="card">
+                <span class="card-icon">📅</span>
+                <h3>Booking History</h3>
+                <p>View and manage past bookings</p>
+            </a>
+            
+            <a href="{% url 'travel_alerts' %}" class="card">
+                <span class="card-icon">⚠️</span>
+                <h3>Travel Alerts</h3>
+                <p>Stay updated on travel alerts</p>
+            </a>
+            
+            <a href="{% url 'offers' %}" class="card">
+                <span class="card-icon">🎁</span>
+                <h3>Offers & Discounts</h3>
+                <p>Discover the latest deals</p>
+            </a>
+            
+            <a href="{% url 'settings' %}" class="card">
+                <span class="card-icon">⚙️</span>
+                <h3>Settings</h3>
+                <p>Configure account settings</p>
+            </a>
+            
+            <a href="{% url 'help_center' %}" class="card">
+                <span class="card-icon">❓</span>
+                <h3>Help Center</h3>
+                <p>Click here to get any help</p>
+            </a>
+            
+            <a href="{% url 'delete_account' %}" class="card">
+                <span class="card-icon">🗑️</span>
+                <h3>Delete Account</h3>
+                <p>Remove your account permanently</p>
+            </a>
+        </div>
+
+        <div class="share-experience">
+            <a href="{% url 'share_experience' %}" class="share-btn">
+                ✈️ Share Your Travel Experience
+            </a>
+        </div>
+    </div>
+{% endblock %}

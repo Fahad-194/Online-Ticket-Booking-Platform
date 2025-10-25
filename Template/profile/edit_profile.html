@@ -1,0 +1,396 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e8f4f8 0%, #f0f4ff 50%, #fef5e7 100%);
+        min-height: 100vh;
+    }
+
+    .edit-profile-wrapper {
+        padding: 60px 20px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+        animation: fadeInDown 0.8s ease;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #2c5f7c;
+        margin: 0 0 10px 0;
+    }
+
+    .page-header p {
+        font-size: 16px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .edit-form-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        padding: 40px;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .profile-pic-section {
+        text-align: center;
+        margin-bottom: 35px;
+        padding-bottom: 30px;
+        border-bottom: 2px solid #e8f4f8;
+    }
+
+    .profile-pic-preview {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #6ba3d4;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .file-upload-btn {
+        display: inline-block;
+        padding: 10px 25px;
+        background: #e8f4f8;
+        color: #2c5f7c;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .file-upload-btn:hover {
+        background: #6ba3d4;
+        color: white;
+    }
+
+    .file-upload-btn input[type="file"] {
+        display: none;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 0;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #2c5f7c;
+        font-size: 14px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-icon {
+        font-size: 16px;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="password"],
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 14px 18px;
+        border: 2px solid #d4e4ed;
+        border-radius: 12px;
+        font-size: 15px;
+        color: #2c3e50;
+        transition: all 0.3s ease;
+        font-family: inherit;
+        background: #f7fbfd;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #6ba3d4;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(107, 163, 212, 0.1);
+    }
+
+    .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .password-section {
+        background: #fff8e1;
+        padding: 25px;
+        border-radius: 16px;
+        margin-top: 30px;
+        border: 2px solid #ffe9a8;
+    }
+
+    .password-section h3 {
+        color: #7d5e0f;
+        font-size: 18px;
+        margin: 0 0 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .button-container {
+        text-align: center;
+        margin-top: 35px;
+        padding-top: 30px;
+        border-top: 2px solid #e8f4f8;
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .save-btn {
+        background: linear-gradient(135deg, #6ba3d4 0%, #7eb8dd 100%);
+        color: white;
+        padding: 16px 50px;
+        font-size: 17px;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(107, 163, 212, 0.3);
+    }
+
+    .save-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(107, 163, 212, 0.4);
+        background: linear-gradient(135deg, #5a92c3 0%, #6da7cc 100%);
+    }
+
+    .cancel-btn {
+        background: white;
+        color: #6ba3d4;
+        padding: 16px 50px;
+        font-size: 17px;
+        font-weight: 600;
+        border: 2px solid #6ba3d4;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .cancel-btn:hover {
+        background: #f7fbfd;
+        transform: translateY(-3px);
+    }
+
+    .messages {
+        margin-bottom: 25px;
+    }
+
+    .alert {
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+
+    .alert-danger {
+        background: #fee2e2;
+        color: #dc2626;
+        border: 2px solid #fecaca;
+    }
+
+    @media (max-width: 768px) {
+        .edit-profile-wrapper {
+            padding: 30px 15px;
+        }
+
+        .edit-form-card {
+            padding: 25px 20px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .button-container {
+            flex-direction: column;
+        }
+
+        .save-btn, .cancel-btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% load static %}
+<div class="edit-profile-wrapper">
+    <div class="page-header">
+        <h1>✏️ Edit Profile</h1>
+        <p>Update your personal information and preferences</p>
+    </div>
+
+    <div class="edit-form-card">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-danger">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" id="editProfileForm">
+            {% csrf_token %}
+
+            <div class="profile-pic-section">
+                {% if user.userprofile.profile_picture %}
+                    <img src="{{ user.userprofile.profile_picture.url }}" alt="Profile Picture" class="profile-pic-preview">
+                {% else %}
+                    <img src="{% static 'prof_logo.jpg' %}" alt="Default Profile Picture" class="profile-pic-preview">
+                {% endif %}
+                <div>
+                    <label class="file-upload-btn">
+                        📸 Change Profile Picture
+                        <input type="file" name="profile_picture" accept="image/*">
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label><span class="form-icon">👤</span> {{ user_form.username.label }}</label>
+                    {{ user_form.username }}
+                </div>
+
+                <div class="form-group">
+                    <label><span class="form-icon">📧</span> {{ user_form.email.label }}</label>
+                    {{ user_form.email }}
+                </div>
+
+                <div class="form-group">
+                    <label><span class="form-icon">📱</span> {{ user_form.phone_number.label }}</label>
+                    {{ user_form.phone_number }}
+                </div>
+
+                <div class="form-group">
+                    <label><span class="form-icon">💼</span> Profession</label>
+                    <input type="text" name="profession" value="{{ user.userprofile.profession }}" placeholder="Enter your profession">
+                </div>
+
+                <div class="form-group full-width">
+                    <label><span class="form-icon">📍</span> Address</label>
+                    <input type="text" name="address" value="{{ user.userprofile.address }}" placeholder="Enter your address">
+                </div>
+
+                <div class="form-group">
+                    <label><span class="form-icon">🚌</span> Journey Choice</label>
+                    <select name="journey_choice">
+                        <option value="">Select preferred transport</option>
+                        <option value="Bus" {% if user.userprofile.journey_choice == "Bus" %}selected{% endif %}>Bus</option>
+                        <option value="Train" {% if user.userprofile.journey_choice == "Train" %}selected{% endif %}>Train</option>
+                        <option value="Launch" {% if user.userprofile.journey_choice == "Launch" %}selected{% endif %}>Launch</option>
+                        <option value="Air" {% if user.userprofile.journey_choice == "Air" %}selected{% endif %}>Air</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label><span class="form-icon">📝</span> Bio</label>
+                    <textarea name="bio" placeholder="Tell us about yourself">{{ user.userprofile.bio }}</textarea>
+                </div>
+            </div>
+
+            <div class="password-section">
+                <h3>🔒 Change Password (Optional)</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Old Password</label>
+                        <input type="password" name="old_password" id="old_password" placeholder="Enter current password">
+                    </div>
+
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" name="new_password1" id="new_password1" placeholder="Enter new password">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" name="new_password2" id="new_password2" placeholder="Confirm new password">
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button type="submit" class="save-btn">💾 Save Changes</button>
+                <a href="{% url 'user_profile' %}" class="cancel-btn">❌ Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const form = document.getElementById("editProfileForm");
+        const newPassword = document.getElementById("new_password1");
+        const confirmPassword = document.getElementById("new_password2");
+
+        form.addEventListener("submit", function(event) {
+            if (newPassword.value && confirmPassword.value) {
+                if (newPassword.value !== confirmPassword.value) {
+                    event.preventDefault();
+                    alert("New passwords do not match!");
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

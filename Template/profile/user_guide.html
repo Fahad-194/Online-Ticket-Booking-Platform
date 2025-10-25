@@ -1,0 +1,365 @@
+{% extends request.user.is_employee|yesno:"base1.html,base.html" %}
+
+{% block title %}User Guide - Book It Now{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        min-height: 100vh;
+    }
+
+    .guide-wrapper {
+        padding: 60px 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #0c4a6e;
+        margin: 0 0 10px 0;
+    }
+
+    .page-header p {
+        font-size: 16px;
+        color: #075985;
+    }
+
+    .back-btn {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 12px 24px;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+    }
+
+    .back-btn:hover {
+        background: #e2e8f0;
+        transform: translateY(-2px);
+    }
+
+    .guide-section {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #0c4a6e;
+        margin: 0 0 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .step-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .step-item {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f8fafc;
+        border-radius: 12px;
+        border-left: 5px solid #0ea5e9;
+    }
+
+    .step-number {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .step-content h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 8px 0;
+    }
+
+    .step-content p {
+        font-size: 15px;
+        color: #64748b;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .feature-card {
+        background: #f0f9ff;
+        padding: 20px;
+        border-radius: 12px;
+        border: 2px solid #bae6fd;
+    }
+
+    .feature-card h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0c4a6e;
+        margin: 0 0 10px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .feature-card p {
+        font-size: 14px;
+        color: #075985;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .tip-box {
+        background: #fef3c7;
+        border-left: 5px solid #f59e0b;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 20px;
+    }
+
+    .tip-box h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #92400e;
+        margin: 0 0 10px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .tip-box p {
+        font-size: 14px;
+        color: #78350f;
+        margin: 0;
+        line-height: 1.6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="guide-wrapper">
+    <div class="page-header">
+        <h1>📚 User Guide</h1>
+        <p>Learn how to use all features of Book It Now</p>
+    </div>
+
+    <a href="{% url 'help_center' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Help Center
+    </a>
+
+    <div class="guide-section">
+        <h2 class="section-title">🚀 Getting Started</h2>
+        <ol class="step-list">
+            <li class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Create Your Account</h4>
+                    <p>Sign up with your email address and create a secure password. Verify your email to activate your account.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Complete Your Profile</h4>
+                    <p>Add your personal information, phone number, and profile picture to make bookings easier and faster.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Choose Your Service</h4>
+                    <p>Select from Bus, Train, Air, or Launch services from the main menu based on your travel needs.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Search & Book</h4>
+                    <p>Enter your departure and destination, select date and time, choose your preferred seats, and complete payment.</p>
+                </div>
+            </li>
+        </ol>
+    </div>
+
+    <div class="guide-section">
+        <h2 class="section-title">🎫 How to Book Tickets</h2>
+        <ol class="step-list">
+            <li class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Select Service Type</h4>
+                    <p>Click on Bus, Train, Air, or Launch from the homepage.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Enter Journey Details</h4>
+                    <p>Fill in departure location, destination, date, and number of passengers.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Choose Your Seats</h4>
+                    <p>View available seats on the seat map and select your preferred seats.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Review & Pay</h4>
+                    <p>Review your booking details, apply promo codes if available, and complete payment.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h4>Get Your Ticket</h4>
+                    <p>Download your e-ticket or receive it via email. Show it at the boarding point.</p>
+                </div>
+            </li>
+        </ol>
+
+        <div class="tip-box">
+            <h4>💡 Pro Tip</h4>
+            <p>Book your tickets in advance to get better seat options and sometimes lower prices. Enable notifications to get alerts about price drops and special offers!</p>
+        </div>
+    </div>
+
+    <div class="guide-section">
+        <h2 class="section-title">✨ Key Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>🔍 Smart Search</h4>
+                <p>Find the best routes and schedules with our intelligent search system.</p>
+            </div>
+            <div class="feature-card">
+                <h4>💺 Seat Selection</h4>
+                <p>Choose your preferred seats with our interactive seat map.</p>
+            </div>
+            <div class="feature-card">
+                <h4>💳 Secure Payment</h4>
+                <p>Multiple payment options with bank-level security.</p>
+            </div>
+            <div class="feature-card">
+                <h4>📱 E-Tickets</h4>
+                <p>Digital tickets delivered instantly to your email.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🔔 Notifications</h4>
+                <p>Get updates about your bookings and special offers.</p>
+            </div>
+            <div class="feature-card">
+                <h4>📊 Booking History</h4>
+                <p>Track all your past and upcoming journeys in one place.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="guide-section">
+        <h2 class="section-title">👤 Managing Your Profile</h2>
+        <ol class="step-list">
+            <li class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Access Profile Management</h4>
+                    <p>Click on your profile icon in the top right corner and select "Profile Management".</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Edit Personal Information</h4>
+                    <p>Update your name, email, phone number, address, and other details anytime.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Customize Settings</h4>
+                    <p>Set your language, region, and notification preferences in the Settings page.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Share Travel Experiences</h4>
+                    <p>Post your travel stories and photos in the User Forum to inspire others.</p>
+                </div>
+            </li>
+        </ol>
+    </div>
+
+    <div class="guide-section">
+        <h2 class="section-title">🎁 Using Offers & Discounts</h2>
+        <ol class="step-list">
+            <li class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Browse Available Offers</h4>
+                    <p>Visit the "Offers & Discounts" page from Profile Management to see all active deals.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Copy Promo Code</h4>
+                    <p>Click on the promo code to copy it to your clipboard.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Apply During Booking</h4>
+                    <p>Paste the promo code in the "Apply Promo Code" field during checkout.</p>
+                </div>
+            </li>
+            <li class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Enjoy Your Discount</h4>
+                    <p>The discount will be automatically applied to your total amount.</p>
+                </div>
+            </li>
+        </ol>
+    </div>
+</div>
+{% endblock %}

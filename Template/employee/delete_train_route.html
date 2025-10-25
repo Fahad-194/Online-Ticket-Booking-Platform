@@ -1,0 +1,389 @@
+{% extends 'base1.html' %}
+{% load static %}
+
+{% block title %}Delete Train Route{% endblock %}
+
+{% block extra_css %}
+<style>
+    main {
+        min-height: calc(100vh - 200px) !important;
+        display: flex !important;
+        align-items: center !important;
+        padding: 20px !important;
+    }
+
+    .delete-container {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .delete-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        align-items: start;
+    }
+
+    .left-section {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .right-section {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .warning-header {
+        text-align: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        border-radius: 16px;
+    }
+
+    .warning-icon {
+        font-size: 50px;
+        color: #dc2626;
+        margin-bottom: 10px;
+    }
+
+    .warning-header h1 {
+        font-size: 24px;
+        color: #991b1b;
+        margin: 0 0 8px 0;
+        font-weight: 700;
+    }
+
+    .warning-header p {
+        font-size: 14px;
+        color: #b91c1c;
+        margin: 0;
+    }
+
+    .info-box {
+        background: #f0f9ff;
+        border-radius: 12px;
+        padding: 20px;
+        border-left: 4px solid #7c3aed;
+    }
+
+    .info-box h3 {
+        font-size: 16px;
+        color: #5b21b6;
+        margin: 0 0 15px 0;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .route-info {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        border: 2px solid #e5e7eb;
+    }
+
+    .route-info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .route-info-item:last-child {
+        border-bottom: none;
+    }
+
+    .route-info-label {
+        font-weight: 600;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .route-info-value {
+        color: #1f2937;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .seat-classes-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .seat-class-item {
+        background: #f9fafb;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    .seat-class-name {
+        font-weight: 600;
+        color: #7c3aed;
+        margin-bottom: 4px;
+    }
+
+    .seat-class-details {
+        color: #6b7280;
+    }
+
+    .warning-box {
+        background: #fef3c7;
+        border-radius: 12px;
+        padding: 18px;
+        border-left: 4px solid #f59e0b;
+    }
+
+    .warning-box h3 {
+        font-size: 15px;
+        color: #92400e;
+        margin: 0 0 12px 0;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .warning-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .warning-list li {
+        color: #92400e;
+        font-size: 13px;
+        margin-bottom: 8px;
+        padding-left: 20px;
+        position: relative;
+        line-height: 1.4;
+    }
+
+    .warning-list li:before {
+        content: '⚠️';
+        position: absolute;
+        left: 0;
+        font-size: 12px;
+    }
+
+    .impact-box {
+        background: #fef2f2;
+        border-radius: 12px;
+        padding: 18px;
+        border-left: 4px solid #ef4444;
+    }
+
+    .impact-box h3 {
+        font-size: 15px;
+        color: #991b1b;
+        margin: 0 0 12px 0;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .impact-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .impact-list li {
+        color: #991b1b;
+        font-size: 13px;
+        margin-bottom: 8px;
+        padding-left: 20px;
+        position: relative;
+        line-height: 1.4;
+    }
+
+    .impact-list li:before {
+        content: '✗';
+        position: absolute;
+        left: 0;
+        font-weight: bold;
+        color: #dc2626;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 12px;
+        grid-column: 1 / -1;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-delete {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-cancel {
+        background: white;
+        color: #374151;
+        border: 2px solid #e5e7eb;
+    }
+
+    .btn-cancel:hover {
+        border-color: #9ca3af;
+        background: #f9fafb;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+        .delete-card {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="delete-container">
+    <div class="delete-card">
+        <!-- Left Section -->
+        <div class="left-section">
+            <div class="warning-header">
+                <div class="warning-icon">⚠️</div>
+                <h1>Delete Train Route?</h1>
+                <p>This action is permanent and cannot be undone</p>
+            </div>
+
+            <div class="info-box">
+                <h3><i class="fas fa-train"></i> Train Route Details</h3>
+                <div class="route-info">
+                    <div class="route-info-item">
+                        <span class="route-info-label">Route:</span>
+                        <span class="route-info-value">{{ route.origin }} → {{ route.destination }}</span>
+                    </div>
+                    <div class="route-info-item">
+                        <span class="route-info-label">Train Name:</span>
+                        <span class="route-info-value">{{ route.train_name|default:"N/A" }}</span>
+                    </div>
+                    <div class="route-info-item">
+                        <span class="route-info-label">Train Number:</span>
+                        <span class="route-info-value">{{ route.train_number|default:"N/A" }}</span>
+                    </div>
+                    <div class="route-info-item">
+                        <span class="route-info-label">Departure:</span>
+                        <span class="route-info-value">{{ route.departure_time|date:"M d, Y h:i A" }}</span>
+                    </div>
+                    
+                    <div class="route-info-item" style="border-bottom: none; padding-bottom: 8px;">
+                        <span class="route-info-label">Seat Classes:</span>
+                    </div>
+                    <div class="seat-classes-grid">
+                        {% if route.ac_seats > 0 %}
+                        <div class="seat-class-item">
+                            <div class="seat-class-name">AC</div>
+                            <div class="seat-class-details">{{ route.ac_available_seats|default:route.ac_seats }} / {{ route.ac_seats }} seats • ৳{{ route.ac_price }}</div>
+                        </div>
+                        {% endif %}
+                        {% if route.first_class_seats > 0 %}
+                        <div class="seat-class-item">
+                            <div class="seat-class-name">First Class</div>
+                            <div class="seat-class-details">{{ route.first_class_available_seats|default:route.first_class_seats }} / {{ route.first_class_seats }} seats • ৳{{ route.first_class_price }}</div>
+                        </div>
+                        {% endif %}
+                        {% if route.shovan_chair_seats > 0 %}
+                        <div class="seat-class-item">
+                            <div class="seat-class-name">Shovan Chair</div>
+                            <div class="seat-class-details">{{ route.shovan_chair_available_seats|default:route.shovan_chair_seats }} / {{ route.shovan_chair_seats }} seats • ৳{{ route.shovan_chair_price }}</div>
+                        </div>
+                        {% endif %}
+                        {% if route.shovan_seats > 0 %}
+                        <div class="seat-class-item">
+                            <div class="seat-class-name">Shovan</div>
+                            <div class="seat-class-details">{{ route.shovan_available_seats|default:route.shovan_seats }} / {{ route.shovan_seats }} seats • ৳{{ route.shovan_price }}</div>
+                        </div>
+                        {% endif %}
+                        {% if route.shulov_seats > 0 %}
+                        <div class="seat-class-item">
+                            <div class="seat-class-name">Shulov</div>
+                            <div class="seat-class-details">{{ route.shulov_available_seats|default:route.shulov_seats }} / {{ route.shulov_seats }} seats • ৳{{ route.shulov_price }}</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="right-section">
+            <div class="warning-box">
+                <h3>⚠️ Important Notice</h3>
+                <ul class="warning-list">
+                    <li>This action cannot be reversed or undone</li>
+                    <li>All route data will be permanently removed</li>
+                    <li>Historical records will be deleted</li>
+                    <li>This may affect system reports and analytics</li>
+                </ul>
+            </div>
+
+            <div class="impact-box">
+                <h3>🚫 What Will Be Deleted</h3>
+                <ul class="impact-list">
+                    <li>Train route information and schedule</li>
+                    <li>All associated bookings (if any)</li>
+                    <li>All seat class availability data</li>
+                    <li>Pricing information for all classes</li>
+                    <li>Route history and logs</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3><i class="fas fa-lightbulb"></i> Alternative Actions</h3>
+                <p style="font-size: 13px; color: #5b21b6; margin: 0; line-height: 1.6;">
+                    Instead of deleting, consider temporarily disabling this route or updating its schedule. 
+                    You can always modify route details from the Train Routes management page.
+                </p>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+            <a href="{% url 'train_routes' %}" class="btn btn-cancel">
+                <i class="fas fa-arrow-left"></i> Cancel & Go Back
+            </a>
+            <form method="POST" style="flex: 1;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-delete" style="width: 100%;" onclick="return confirm('Are you absolutely sure you want to delete this train route? This action cannot be undone!');">
+                    <i class="fas fa-trash-alt"></i> Yes, Delete Permanently
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

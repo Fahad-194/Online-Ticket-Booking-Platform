@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How To Buy Ticket - Book_It_Now</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(to bottom, #e0f2fe, #bae6fd);
+        }
+
+        header {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 3em 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 0.3em;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 3em auto;
+            padding: 0 20px;
+        }
+
+        .intro-box {
+            background: white;
+            padding: 2em;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3em;
+            text-align: center;
+        }
+
+        .intro-box h2 {
+            color: #059669;
+            margin-bottom: 1em;
+        }
+
+        .steps-container {
+            display: grid;
+            gap: 2em;
+        }
+
+        .step {
+            background: white;
+            padding: 2.5em;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #10b981;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 1.5em;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            color: #059669;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .step-content {
+            margin-left: 80px;
+        }
+
+        .step-content p {
+            color: #555;
+            margin-bottom: 1em;
+        }
+
+        .step-content ul {
+            margin-left: 1.5em;
+            color: #555;
+        }
+
+        .step-content ul li {
+            margin-bottom: 0.8em;
+        }
+
+        .tip-box {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 1.5em;
+            margin: 1.5em 0;
+            border-radius: 8px;
+        }
+
+        .tip-box strong {
+            color: #059669;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5em;
+            margin: 2em 0;
+        }
+
+        .payment-card {
+            background: white;
+            padding: 1.5em;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .payment-card i {
+            font-size: 3em;
+            color: #10b981;
+            margin-bottom: 0.5em;
+        }
+
+        .payment-card h4 {
+            color: #333;
+            margin-bottom: 0.5em;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 3em 0;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-container {
+            text-align: center;
+        }
+
+        .video-placeholder {
+            background: #f3f4f6;
+            border: 2px dashed #10b981;
+            border-radius: 12px;
+            padding: 3em;
+            text-align: center;
+            margin: 2em 0;
+        }
+
+        .video-placeholder i {
+            font-size: 4em;
+            color: #10b981;
+            margin-bottom: 0.5em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-ticket-alt"></i> How To Buy Ticket</h1>
+        <p>Step-by-step guide to booking your journey</p>
+    </header>
+
+    <div class="container">
+        <div class="intro-box">
+            <h2>Buy tickets in 3 easy steps!</h2>
+            <p>Booking your bus, train, air, or launch ticket has never been easier. Follow our simple guide below to complete your booking in minutes.</p>
+        </div>
+
+        <div class="steps-container">
+            <!-- Step 1 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title"><i class="fas fa-search"></i> Search for Your Journey</h3>
+                </div>
+                <div class="step-content">
+                    <p>Start by selecting your preferred mode of transport and entering your journey details:</p>
+                    <ul>
+                        <li>Choose transport type (Bus, Train, Air, or Launch)</li>
+                        <li>Select your departure city/station</li>
+                        <li>Select your destination city/station</li>
+                        <li>Pick your travel date</li>
+                        <li>Click "Search" to view available options</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-lightbulb"></i> Tip:</strong> Book in advance to get better seat options and potentially lower prices!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title"><i class="fas fa-chair"></i> Select Your Seats</h3>
+                </div>
+                <div class="step-content">
+                    <p>Browse through available routes and choose your preferred seats:</p>
+                    <ul>
+                        <li>Review departure times and prices</li>
+                        <li>Select your preferred service/class (AC, Non-AC, etc.)</li>
+                        <li>Choose your seat(s) from the seat map</li>
+                        <li>Review your selection and total fare</li>
+                        <li>Click "Proceed to Booking"</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-lightbulb"></i> Tip:</strong> Green seats are available, gray seats are already booked. Choose wisely!
+                    </div>
+                    <p><strong>Note:</strong> If you're not logged in, you'll be redirected to the login page. Create an account or log in to continue.</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title"><i class="fas fa-credit-card"></i> Make Payment</h3>
+                </div>
+                <div class="step-content">
+                    <p>Complete your booking by making a secure payment:</p>
+                    <ul>
+                        <li>Review your booking details</li>
+                        <li>Enter passenger information (if required)</li>
+                        <li>Choose your payment method</li>
+                        <li>Complete the payment securely</li>
+                        <li>Receive confirmation email with e-ticket</li>
+                    </ul>
+
+                    <h4 style="color: #059669; margin: 1.5em 0 1em;">We Accept:</h4>
+                    <div class="payment-methods">
+                        <div class="payment-card">
+                            <i class="fas fa-credit-card"></i>
+                            <h4>Credit/Debit Card</h4>
+                            <p>Visa, Mastercard</p>
+                        </div>
+                        <div class="payment-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>bKash</h4>
+                            <p>Mobile Banking</p>
+                        </div>
+                        <div class="payment-card">
+                            <i class="fas fa-wallet"></i>
+                            <h4>Rocket</h4>
+                            <p>Mobile Banking</p>
+                        </div>
+                        <div class="payment-card">
+                            <i class="fas fa-university"></i>
+                            <h4>Bank Transfer</h4>
+                            <p>Direct Transfer</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong><i class="fas fa-shield-alt"></i> Security:</strong> All payments are processed through secure, encrypted channels. Your payment information is never stored on our servers.
+                    </div>
+                </div>
+            </div>
+
+            <!-- After Booking -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number"><i class="fas fa-check"></i></div>
+                    <h3 class="step-title"><i class="fas fa-envelope"></i> After Booking</h3>
+                </div>
+                <div class="step-content">
+                    <p>Once your payment is confirmed:</p>
+                    <ul>
+                        <li>You'll receive a confirmation email with your e-ticket</li>
+                        <li>Your booking will appear in "Booking History"</li>
+                        <li>Download or print your e-ticket</li>
+                        <li>Show the e-ticket at the boarding point</li>
+                        <li>Enjoy your journey!</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-info-circle"></i> Important:</strong> Please arrive at the boarding point at least 15-30 minutes before departure time.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Tutorial Placeholder -->
+        <div class="video-placeholder">
+            <i class="fas fa-play-circle"></i>
+            <h3 style="color: #059669; margin: 0.5em 0;">Video Tutorial Coming Soon!</h3>
+            <p>Watch our step-by-step video guide for booking tickets</p>
+        </div>
+
+        <!-- Additional Help -->
+        <div class="intro-box" style="margin-top: 3em;">
+            <h2><i class="fas fa-question-circle"></i> Need Help?</h2>
+            <p>If you encounter any issues during the booking process, please:</p>
+            <ul style="text-align: left; display: inline-block; margin-top: 1em;">
+                <li>Check our <a href="{% url 'faq' %}" style="color: #10b981; text-decoration: none; font-weight: 600;">FAQ page</a></li>
+                <li>Contact our customer support: support@bookitnow.com</li>
+                <li>Call us: +880-XXX-XXXXXX (24/7 support)</li>
+                <li>Visit our <a href="{% url 'contact_us' %}" style="color: #10b981; text-decoration: none; font-weight: 600;">Contact Us page</a></li>
+            </ul>
+        </div>
+
+        <div class="btn-container">
+            <a href="{% url 'Home' %}" class="back-btn"><i class="fas fa-home"></i> Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
